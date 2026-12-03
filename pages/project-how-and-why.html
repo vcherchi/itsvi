@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How &amp; Why · Vi builds digital spaces</title>
+  <meta name="description" content="A typesetting project built with HTML and CSS only: Chapter 1 of Frank Chimero's The Shape of Design, set so the layout carries the argument. Dense for How, open for Why.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="project.css">
+  <script src="../readable.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <a href="../index.html#work"><span aria-hidden="true">&#9664; </span>Back to the road</a>
+    <p>Level 02 &middot; Serif</p>
+  </header>
+
+  <main id="main">
+    <article data-character="serif">
+
+      <header>
+        <ul data-meta>
+          <li>Typesetting</li>
+          <li>HTML &middot; CSS only</li>
+          <li>No images</li>
+          <li>MA Web Design</li>
+        </ul>
+        <h1>How &amp; Why</h1>
+        <p>A typesetting project built with HTML and CSS only. No images, no JavaScript, no frameworks. The work explores how typography, spacing and colour can carry meaning and structure a reading experience. The layout translates the core argument of the text into a visual system: the relationship between craft (How) and purpose (Why).</p>
+        <ul data-tags>
+          <li>HTML &middot; CSS only</li>
+          <li>No images</li>
+          <li>Typography-led</li>
+          <li>Playfair Display + Inter</li>
+          <li>MA project</li>
+        </ul>
+        <p data-cover>how &middot; why &middot; how &middot; why &middot; how &middot; why</p>
+      </header>
+
+      <section aria-labelledby="s1">
+        <p>Stage 01 &middot; The brief</p>
+        <h2 id="s1">Typography as a functional design tool</h2>
+        <p>The brief required presenting a long-form text using only typography, spacing and colour. No images or decorative elements were permitted. The source material was Chapter 1 of Frank Chimero's <cite>The Shape of Design</cite>, which explores the tension between How (execution) and Why (intent).</p>
+        <p>This constraint shifts typography from a supporting role to the primary design system. Every decision has to contribute to clarity, hierarchy and meaning rather than visual decoration.</p>
+      </section>
+
+      <section aria-labelledby="s2">
+        <p>Stage 02 &middot; Concept</p>
+        <h2 id="s2">Translating concept into layout</h2>
+        <p>The layout is based on Chimero's idea of moving between close work (How) and reflective distance (Why), expressed through two distinct typographic and spatial modes.</p>
+        <ol data-steps>
+          <li>
+            <h3>Dense layout for execution (How)</h3>
+            <p>Narrow columns, tighter line height (1.35) and reduced spacing create a compact reading experience. This reflects focused, detail-driven work and keeps the reader close to the content.</p>
+          </li>
+          <li>
+            <h3>Open layout for reflection (Why)</h3>
+            <p>Wider margins, increased line height (1.8 and above) and more generous spacing create a slower, more reflective pace. The reader gets space to step back and consider the text.</p>
+          </li>
+          <li>
+            <h3>Typeface pairing as system</h3>
+            <p>Playfair Display carries Why, supporting a more reflective tone. Inter carries How, prioritising clarity and function. The pairing reinforces the conceptual split across the layout.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="s3">
+        <p>Stage 03 &middot; Decisions</p>
+        <h2 id="s3">Key design decisions</h2>
+        <ul data-decisions>
+          <li>
+            <h3>Typeface selection</h3>
+            <p>Playfair Display (Why) and Inter (How) are backed by fallback stacks, so the distinction between the two roles stays clear even if the primary fonts fail to load.</p>
+          </li>
+          <li>
+            <h3>Colour system</h3>
+            <p>Ink blue, ivory and soft grey support readability and contrast while reinforcing the split between production and reflection. Every combination was checked against WCAG AA.</p>
+          </li>
+          <li>
+            <h3>No images constraint</h3>
+            <p>With imagery removed, layout and typography carry the full communicative load. Spacing, hierarchy and rhythm become the primary tools for structuring meaning.</p>
+          </li>
+          <li>
+            <h3>Three-page structure</h3>
+            <p>Text, Author and Reflection. Each section shifts in density and pacing, guiding the reader from close reading to broader interpretation.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="s4">
+        <p>Stage 04 &middot; Process</p>
+        <h2 id="s4">From text analysis to build</h2>
+        <ol data-steps>
+          <li>
+            <h3>Text analysis</h3>
+            <p>The chapter was analysed for shifts in tone and structure, marking where the layout should tighten or open.</p>
+          </li>
+          <li>
+            <h3>System definition</h3>
+            <p>A dual-layout system based on proximity and distance, applied consistently across all pages.</p>
+          </li>
+          <li>
+            <h3>Palette testing</h3>
+            <p>Several palettes were tested against accessibility standards and refined to support both readability and concept.</p>
+          </li>
+          <li>
+            <h3>Build</h3>
+            <p>Semantic HTML and a single CSS file. Fully responsive, using flexible layouts and relative units, without JavaScript or frameworks.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="s5" data-outcome>
+        <p>Level clear</p>
+        <h2 id="s5">Outcome</h2>
+        <p>A typographic system that communicates the argument of the source text through layout and structure. Each decision is intentional and supports readability, hierarchy and conceptual clarity inside a tightly constrained environment.</p>
+        <ul data-cloud>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>Typography</li>
+          <li>Responsive layout</li>
+          <li>Playfair Display</li>
+          <li>Inter</li>
+          <li>Colour theory</li>
+          <li>Content hierarchy</li>
+        </ul>
+      </section>
+
+      <p data-cta>
+        <a href="https://purpledesigns.co.uk/applied-art-for-the-web/how-and-why-site/index.html">Read the site</a>
+      </p>
+
+    </article>
+
+    <nav aria-label="Projects">
+      <a rel="prev" href="project-wrp.html"><span aria-hidden="true">&#9664; </span>The Web Rebellion Project</a>
+      <a rel="next" href="project-alfs-cycles.html">Alf's Cycles<span aria-hidden="true"> &#9654;</span></a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Viola Cherchi</p>
+    <p>Built with HTML, CSS and JavaScript. No engines, no frameworks.</p>
+    <a href="../index.html">Back to the start</a>
+  </footer>
+
+  <!-- Reading switch. A real switch (checkbox, role=switch) that flips every typeface
+       to Atkinson Hyperlegible with wider spacing and no all-caps.
+       Works with CSS alone; readable.js only remembers the choice. -->
+  <aside id="readable" aria-label="Reading options">
+    <input type="checkbox" id="readableToggle" role="switch">
+    <label for="readableToggle">Easy read</label>
+  </aside>
+
+</body>
+</html>

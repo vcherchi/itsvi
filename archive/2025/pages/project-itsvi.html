@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>studio & experiments — Viola Cherchi</title>
+
+  <!-- Inline IIFE: prevents theme flash before first paint. Must run before CSS applies. -->
+  <script>
+    (function () {
+      try {
+        const s = localStorage.getItem("theme");
+        const p = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = s || (p ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="project.css" />
+  <!-- defer in <head>: download without blocking, execute after DOM is parsed -->
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <!-- Skip link — visible on focus, lets keyboard users jump past the top bar -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Sticky top bar: back link, page title, theme toggle -->
+  <nav id="topbar" aria-label="Page navigation">
+    <a id="topbarBack" href="../index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M10 3L5 8l5 5"/>
+      </svg>
+      Back to portfolio
+    </a>
+    <span id="topbarTitle" aria-hidden="true">itsvi studio</span>
+    <button id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">Dark</button>
+  </nav>
+
+  <main id="main">
+
+    <!-- Project hero: eyebrow metadata, title, lead, tag pills -->
+    <header id="projectHero">
+      <div id="projectEyebrow">
+        <span>Personal Site</span>
+        <span>HTML · CSS · JS</span>
+        <span>2025 — ongoing</span>
+      </div>
+
+      <h1 id="projectTitle">studio &amp; experiments</h1>
+
+      <p id="projectLead">
+        A self-built personal site developed in vanilla HTML, CSS, and JavaScript. No frameworks,
+        build tools, or external dependencies are used. The project is designed as a live working
+        environment that demonstrates control over structure, styling, rendering, and client-side
+        behaviour at platform level.
+      </p>
+
+      <!--
+        Meta tag spans: styled via #projectMeta > span in project.css.
+        No class needed — direct children of a known parent.
+      -->
+      <div id="projectMeta">
+        <span>Hand-coded HTML/CSS/JS</span>
+        <span>No frameworks</span>
+        <span>Personal project</span>
+        <span>Live &amp; evolving</span>
+      </div>
+    </header>
+
+    <!--
+      Cover area: the div is styled via #projectCover > div — no class needed.
+      role="img" + aria-label give screen readers a description of the visual.
+    -->
+    <div id="projectCover">
+      <div role="img" aria-label="itsvi.com screenshot placeholder">
+        itsvi.com
+      </div>
+    </div>
+
+    <!--
+      Project body: each direct child div is a two-column section row.
+      Styled via #projectBody > div — no class needed.
+      First child p = sticky section label. Second child div = content.
+      reveal class stays: JS watches it to trigger scroll animation.
+    -->
+    <div id="projectBody">
+
+      <div class="reveal">
+        <p>The brief</p>
+        <div>
+          <h2>Self-initiated. Constraint as architecture.</h2>
+          <p>
+            itsvi.com is a self-initiated project built under a strict constraint: no frameworks,
+            no package manager, and no build pipeline. All structure, styling, and behaviour are
+            implemented directly in HTML, CSS, and vanilla JavaScript.
+          </p>
+          <p>
+            The constraint is used to expose and control the full stack at platform level. Layout,
+            state, rendering, and interaction are handled explicitly, making behaviour more
+            predictable and easier to debug. Rather than relying on abstraction layers by default,
+            the project focuses on understanding what those layers solve and how equivalent outcomes
+            can be produced directly.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Structure</p>
+        <div>
+          <h2>Three distinct areas, one coherent system</h2>
+          <p>
+            The information architecture separates three modes of output, each with a different
+            content model and purpose:
+          </p>
+
+          <!--
+            Process steps: data-steps on container, data-step on each item.
+            Styled structurally — no classes needed.
+            Step number: first span inside [data-step].
+          -->
+          <div data-steps>
+            <div data-step>
+              <span>01</span>
+              <div>
+                <h3>Studio</h3>
+                <p>
+                  A static index linking to active projects and external destinations. The section
+                  is structured for direct navigation and quick scanning, prioritising clarity over
+                  promotional copy.
+                </p>
+              </div>
+            </div>
+            <div data-step>
+              <span>02</span>
+              <div>
+                <h3>Blog</h3>
+                <p>
+                  A content layer rendered dynamically from structured post data. This separates
+                  content from presentation, allowing post metadata and excerpts to be managed in
+                  JavaScript while keeping the markup pattern consistent across the homepage feed.
+                </p>
+              </div>
+            </div>
+            <div data-step>
+              <span>03</span>
+              <div>
+                <h3>Lab</h3>
+                <p>
+                  A space for prototypes, interface tests, and small experiments. Each item is
+                  treated as a contained unit, making it possible to test layout and interaction
+                  ideas in isolation before applying them elsewhere.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Decisions</p>
+        <div>
+          <h2>Technical and editorial decisions</h2>
+
+          <!--
+            Decision cards: data-decisions on grid container, data-card on each card.
+            Card label: first span inside [data-card], styled via [data-card] > span:first-child.
+          -->
+          <div data-decisions>
+            <div data-card>
+              <span>Data-driven blog rendering</span>
+              <p>
+                Blog posts are defined as structured data and rendered into the DOM with JavaScript
+                rather than written as repeated static markup. This reduces duplication, supports
+                consistent output, and separates content management from presentation logic.
+              </p>
+            </div>
+            <div data-card>
+              <span>Theme persistence</span>
+              <p>
+                Light and dark mode preferences are stored in localStorage and applied on load,
+                allowing the interface to persist user choice across visits with minimal scripting
+                overhead.
+              </p>
+            </div>
+            <div data-card>
+              <span>Single-stylesheet CSS system</span>
+              <p>
+                Styling is managed through one external stylesheet organised with resets, design
+                tokens, layout rules, component patterns, light mode overrides, and responsive
+                adjustments. The cascade is used intentionally as part of the architecture rather
+                than treated as a side effect.
+              </p>
+            </div>
+            <div data-card>
+              <span>Semantic HTML throughout</span>
+              <p>
+                The site uses meaningful structural elements such as header, nav, main, section,
+                article, and footer to produce a logical document outline. This improves
+                accessibility, supports graceful degradation, and keeps content structure clear.
+              </p>
+            </div>
+            <div data-card>
+              <span>No dependency architecture</span>
+              <p>
+                Removing external dependencies keeps the runtime environment minimal and avoids the
+                maintenance overhead of package updates, build tooling, and third-party abstraction
+                layers. All behaviour is authored directly and remains fully inspectable.
+              </p>
+            </div>
+            <div data-card>
+              <span>Iterative deployment</span>
+              <p>
+                The site is maintained as a live project and updated incrementally. This allows new
+                patterns, experiments, and content structures to be tested in production rather than
+                developed in isolation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Skills used</p>
+        <div>
+          <h2>Built with</h2>
+
+          <!--
+            Skill cloud: data-cloud on container, spans styled via [data-cloud] > span.
+            outcome-banner margin-top comes from CSS, not inline style.
+          -->
+          <div data-cloud>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>Vanilla JS (ES6+)</span>
+            <span>No frameworks</span>
+            <span>Responsive design</span>
+            <span>Web performance</span>
+            <span>Semantic markup</span>
+            <span>Accessibility</span>
+            <span>Content modelling</span>
+          </div>
+
+          <!-- margin-top handled by .outcome-banner rule in project.css -->
+          <div class="outcome-banner">
+            <p>
+              A live production site maintained without external tooling or dependencies.
+              Demonstrates practical control over document structure, styling systems, DOM
+              manipulation, client-side state, and iterative front-end development using core web
+              technologies alone.
+            </p>
+          </div>
+
+          <!--
+            External CTA: data-cta replaces the .proj-cta class.
+            Styled via [data-cta] in project.css.
+          -->
+          <a href="https://purpledesigns.co.uk/itsvi" target="_blank" rel="noopener" data-cta>
+            Visit my studio site
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 7h10M7 2l5 5-5 5"/>
+            </svg>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!--
+      Project navigation: both anchors styled via #projectNav > a.
+      Direction label = span:first-child. Project name = span:last-child.
+      Last anchor right-aligns via #projectNav > a:last-child.
+    -->
+    <nav id="projectNav" aria-label="Project navigation">
+      <a href="project-how-and-why.html">
+        <span>← Previous</span>
+        <span>How &amp; Why</span>
+      </a>
+      <a href="project-alfs-cycles.html">
+        <span>Next →</span>
+        <span>Alf's Cycles</span>
+      </a>
+    </nav>
+
+  </main>
+
+</body>
+</html>

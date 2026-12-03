@@ -1,0 +1,28 @@
+# things my computer makes for itself
+.DS_Store
+Thumbs.db
+
+# editor leftovers
+.vscode/
+.idea/
+*.swp
+
+# family photos stay with the family
+images/photos/
+archive/2025/images/photos/
+
+# three fonts that are licensed to me, so they stay on my server
+archive/2025/fonts/
+
+# the files the shop hands out
+shop/files/
+
+# the shop's keys live one level above this folder,
+# and this keeps them out if they ever wander in
+private/
+config.php
+.env
+
+# zips and logs
+*.zip
+*.log

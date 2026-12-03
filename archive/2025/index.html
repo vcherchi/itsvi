@@ -1,0 +1,437 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viola Cherchi | Portfolio</title>
+
+  <!-- Theme flash prevention (allowed inline) -->
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = saved ? saved : (prefersDark ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    })();
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <!-- defer in <head> is meaningful: download without blocking, execute after DOM is parsed -->
+  <script src="main.js" defer></script>
+</head>
+
+<body>
+  <!-- Skip link — hidden until focused, lets keyboard users jump past the nav -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Archive notice: this is the 2025 version, kept as a save file of the current site. -->
+  <p data-archive><a href="../../index.html">&#9664; Save file: 2025. Back to the current site</a></p>
+
+  <!-- Editorial rail -->
+  <nav id="rail" aria-label="Site navigation">
+    <a id="railBrand" href="#hero" aria-label="Viola Cherchi — back to top">VI</a>
+
+    <ul id="railLinks">
+      <li>
+        <a href="#work" data-rail="work">
+          <span data-railnum aria-hidden="true">01</span>
+          <span data-raillabel>Work</span>
+        </a>
+      </li>
+      <li>
+        <a href="#about" data-rail="about">
+          <span data-railnum aria-hidden="true">02</span>
+          <span data-raillabel>About</span>
+        </a>
+      </li>
+      <li>
+        <a href="#contact" data-rail="contact">
+          <span data-railnum aria-hidden="true">03</span>
+          <span data-raillabel>Contact</span>
+        </a>
+      </li>
+    </ul>
+
+    <button id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">Dark</button>
+  </nav>
+
+  <main id="main">
+
+    <!-- HERO -->
+
+    <section id="hero" aria-labelledby="heroTitle">
+      <!-- Decorative meta — hide from AT, it adds no information -->
+      <div id="heroMeta" aria-hidden="true">
+        <span id="heroIssue">Portfolio</span>
+        <span id="heroYear">2026</span>
+      </div>
+
+      <h1 id="heroTitle">
+        <span id="line1">VI BUILDS</span>
+        <span id="line2">DIGITAL</span>
+        <span id="line3">SPACES</span>
+      </h1>
+      <!-- Decorative phrase — purely visual, hide from AT -->
+      <p id="accentLine" aria-hidden="true">Clarity first.</p>
+
+      <p id="lead">
+      Systems that make sense and hold up under real use.<br>
+
+      Web design, front-end build, and UX structure for clear, usable digital experiences.<br>
+
+      Built in HTML, CSS and JavaScript for full control over structure, behaviour, <br>and performance.</p>
+      
+      <ul data-tags aria-label="Tags">
+        <li>Web design</li>
+        <li>Front-end development (HTML, CSS, JS)</li> 
+        <li>UX structure and content hierarchy</li>
+        <li>Landing pages and conversion flow</li>
+        <li>Tracking and performance analysis</li>
+        <li>BSc Computer Science (2:1)</li>
+        <li>MA Web Design (in progress)</li>
+      </ul>
+
+      <!-- Decorative illustration  -->
+      <img id="heroArt" src="images/ill/wave.svg" alt="of a character surfing a wave" aria-hidden="true" width="680" height="680">
+    </section>
+
+
+    <!-- INTERLUDE 01 -->
+    <section id="interlude01" aria-labelledby="interludeTitle">
+      <div id="interludeHeader">
+        <!-- Decorative label, not a heading -->
+        <span id="interludeLabel" aria-hidden="true">Experiment 01</span>
+        <h2 id="interludeTitle">Illustration Archive</h2>
+      </div>
+
+      <figure id="interludeFigure">
+        <div id="interludeStage">
+          <svg id="interludeSvg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg"
+               aria-hidden="true"></svg>
+        </div>
+        <figcaption> A rotating archive of hand-drawn illustrations from the site’s visual system.</figcaption>
+      </figure>
+
+      <div id="interludeControls">
+        <button id="generateCrest" type="button">Next</button>
+        <button id="downloadCrest" type="button">Download SVG</button>
+      </div>
+    </section>
+
+
+    <!-- WORK -->
+    <section id="work" aria-labelledby="workTitle">
+      <header id="workHeader">
+
+        <h2 id="workTitle">
+          <span data-sectionnum aria-hidden="true">01</span>
+          Work
+        </h2>
+        <img id="workArt" src="images/ill/anchor.svg" alt="of a character climbing an anchor" aria-hidden="true" width="380" height="380">
+      </header>
+
+      <div id="workGrid">
+        <a href="pages/project-itsvi.html" data-card>
+          <h3>studio and experiments</h3>
+          <p>Personal site built in HTML, CSS and JavaScript. Full control over structure, performance, and behaviour at platform level.</p>
+          <div data-tags aria-hidden="true">
+            <span data-tag>HTML</span><span data-tag>CSS</span><span data-tag>JS</span>
+          </div>
+          <img data-watermark src="images/ill/compass.svg" alt="of a character sitting on a compass" aria-hidden="true">
+        </a>
+
+        <a href="pages/project-how-and-why.html" data-card>
+          <h3>How &amp; Why</h3>
+          <p>Typesetting-led project focused on readability, hierarchy, and pacing. Layout decisions follow the argument of the text and not decoration.</p>
+          <div data-tags aria-hidden="true">
+            <span data-tag>Typography</span><span data-tag>HTML/CSS</span><span data-tag>MA</span>
+          </div>
+          <img data-watermark src="images/ill/star.svg" alt="of a character reaching to a star" aria-hidden="true">
+        </a>
+
+        <a href="pages/project-alfs-cycles.html" data-card>
+          <h3>Alf's Cycles</h3>
+          <p>Five-page responsive website designed to improve clarity and reduce friction in user navigation. Content hierarchy and layout decisions structured around user intent.</p>
+          <div data-tags aria-hidden="true">
+            <span data-tag>HTML/CSS</span><span data-tag>A11y</span><span data-tag>Mobile-first</span>
+          </div>
+          <img data-watermark src="images/ill/wave.svg" alt="of a character surfing a wave" aria-hidden="true">
+        </a>
+
+        <a href="pages/project-wrp.html" data-card>
+          <h3>Web Rebellion Project</h3>
+          <p>MA major project exploring a critical design brief through a full UX process.Includes research, personas, journey mapping, rapid iteration, and usability testing.</p>
+          <div data-tags aria-hidden="true">
+            <span data-tag>UX Research</span><span data-tag>Brand direction</span><span data-tag>In progress</span>
+          </div>
+          <img data-watermark src="images/ill/gears.svg" alt="of a character pushing two big gears" aria-hidden="true">
+        </a>
+      </div>
+    </section>
+
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <header id="aboutHeader">
+        <h2 id="aboutTitle">
+          <span data-sectionnum aria-hidden="true">02</span>
+          About
+        </h2>
+        <span id="aboutArt" aria-hidden="true"></span>
+      </header>
+
+      <div id="photoShower" aria-hidden="true"></div>
+
+      <div id="aboutBody">
+        <p id="aboutIntro">
+          I build digital systems that are clear, usable, and built to last. Here's the short version of my life, with minimal emotional damage.
+        </p>
+
+        <ol id="timeline" aria-label="Career and life timeline">
+
+          <li data-timelineitem>
+            <span data-year>1992</span>
+            <div data-event>
+              <h3>Born</h3>
+              <p>Sardinia delivered a ray of sunshine with excellent hair potential.<br>Grew up somewhere small, with a lot of time to observe and understand how things work.</p>
+              <ul data-tags aria-label="Tags">
+                <li>Sardinia</li><li>Origins</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>1996</span>
+            <div data-event>
+              <h3>Fell in love with London</h3>
+              <p>Decided my personality needed more accents.<br> I was fascinated seeing my aunties travelling back and forth from London, when I grow up I want to be exactly like them!</p>
+              <ul data-tags aria-label="Tags">
+                <li>Curiosity</li><li>Big plans</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>1999</span>
+            <div data-event>
+              <h3>Only child era ends</h3>
+              <p>My sister arrived. Allegedly "cute", dfinitely a strange creature.<br>Learned to adapt, negotiate, and deal with unpredictable variables.</p>
+              <ul data-tags aria-label="Tags">
+                <li>Negotiation</li><li>Resilience</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>2012</span>
+            <div data-event>
+              <h3>Moved to London</h3>
+              <p>Dream executed. Reality loaded. Kept going anyway.<br>Relocated independently and adapted to a faster, more demanding environment.</p>
+              <ul data-tags aria-label="Tags">
+                <li>London</li><li>Independence</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>2013</span>
+            <div data-event>
+              <h3>Hairdressing</h3>
+              <p>Creative with customer service skills and very sharp scissors.<br> Worked directly with clients, translating vague requests into clear outcomes. Built communication skills, attention to detail, and consistency under pressure.</p>
+              <ul data-tags aria-label="Skills">
+                <li>Client comms</li><li>Precision</li><li>Creative execution</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>2014</span>
+            <div data-event>
+              <h3>Nicole was born</h3>
+              <p>A cute little potato.<br> Time became structured. Learned to prioritise and organise around constraints.</p>
+              <ul data-tags aria-label="Tags">
+                <li>Organisation</li><li>Time systems</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>2015</span>
+            <div data-event>
+              <h3>A lot of hobbies</h3>
+              <p>Surfing, painting, hiking, bouldering.<br> Exploration phase. Built creative habits and a strong tolerance for trial and error.</p>
+              <ul data-tags aria-label="Skills">
+                <li>Pattern spotting</li><li>Creative practice</li><li>Endurance</li>
+              </ul>
+            </div>
+          </li>
+          <li data-timelineitem>
+            <span data-year>2017</span>
+            <div data-event>
+              <h3>Virtual Assistant</h3>
+              <p>Admin support, content uploads, simple page updates.<br> First exposure to CMS platforms and digital workflows. Started understanding how content, structure, and systems connect behind the interface.</p>
+              <ul data-tags aria-label="Skills">
+                <li>Content uploads</li><li>CMS</li><li>Wordpress updates</li><li>Workflows</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>2018</span>
+            <div data-event>
+              <h3>Gabriel was born</h3>
+              <p>The most amazing little human. <br>Complexity increased. Efficiency became necessary.</p>
+              <ul data-tags aria-label="Tags">
+                <li>Prioritisation</li><li>Logistics</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>2018</span>
+            <div data-event>
+              <h3>Operations Manager</h3>
+              <p>Managed operations across websites, email activity, and platform systems.<br>Focused on improving workflows, reducing friction, and maintaining reliable performance.</p>
+              <ul data-tags aria-label="Skills">
+                <li>Ops</li><li>Site updates</li><li>Email activity</li><li>Platform support</li><li>UX upkeep</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>2020 - ongoing</span>
+            <div data-event>
+              <h3>Started Vitek</h3>
+              <p>Designing and building websites with a focus on clarity, usability, and performance.<br>Implemented automation across onboarding, forms, and communication to reduce manual work.</p>
+              <ul data-tags aria-label="Skills">
+                <li>WordPress</li><li>Landing pages</li><li>Responsive</li><li>UX</li><li>A11y awareness</li><li>HTML/CSS</li>
+              </ul>
+              <ul data-tags aria-label="More skills">
+                <li>SEO basics</li><li>Performance</li><li>Analytics</li><li>Forms + tracking</li><li>CMS integrations</li>
+              </ul>
+              <ul data-tags aria-label="Infrastructure">
+                <li>Hosting</li><li>DNS</li><li>Redirects</li><li>Domains</li><li>Troubleshooting</li>
+              </ul>
+              <ul data-tags aria-label="Tools">
+                <li>Adobe</li><li>Affinity</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>2023–2025</span>
+            <div data-event>
+              <h3>Ads Manager</h3>
+              <p>Worked across Meta ads with a focus on tracking accuracy and conversion flow. <br>Identified and resolved gaps between ads, landing pages, and data reliability.</p>
+              <ul data-tags aria-label="Skills">
+                <li>Meta ads</li><li>Tracking QA</li><li>Landing page review</li><li>Reporting</li><li>Performance alignment</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>2025</span>
+            <div data-event>
+              <h3>BSc Computing &amp; IT (2:1)</h3>
+              <p>Better late than never. Also: yes, I did the hard modules.<br>Built a strong technical foundation in problem solving, systems thinking, and digital architecture.
+              </p>
+              <ul data-tags aria-label="Skills">
+                <li>Systems thinking</li><li>Problem solving</li><li>Technical depth</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem>
+            <span data-year>Sep 2026</span>
+            <div data-event>
+              <h3>MA Web Design</h3>
+              <p>Yep. Still going. I clearly enjoy deadlines.<br>Focused on design systems, content structure, and UX decision-making.</p>
+              <ul data-tags aria-label="Skills">
+                <li>Design systems</li><li>Content strategy</li><li>UX decisions</li><li>End-to-end delivery</li>
+              </ul>
+            </div>
+          </li>
+
+          <li data-timelineitem data-current="true">
+            <span data-year>Now</span>
+            <div data-event>
+              <h3>Web + systems</h3>
+              <p>Designing and building digital systems across web, UX, and automation.<br>Focus on clarity, performance, and reducing unnecessary complexity.</p>
+              <ul data-tags aria-label="Skills">
+                <li>WordPress builds</li><li>Conversion UX</li><li>Optimisation</li><li>Tracking</li><li>Maintenance</li>
+              </ul>
+            </div>
+          </li>
+
+
+
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contactTitle">
+      <header id="contactHeader">
+        <h2 id="contactTitle">
+          <span data-sectionnum aria-hidden="true">03</span>
+          Contact
+        </h2>
+        <span id="contactArt" aria-hidden="true"></span>
+      </header>
+
+      <div id="contactBody">
+        <p><b>Available for junior web / UX / interaction roles and freelance projects.</b></p>
+
+        <p id="contactLine">
+        Send me a three-part email. It keeps things clear and saves time.
+        </p>
+
+        <ol id="contactPrompt" aria-label="What to include in your email">
+          <li><span data-contactlabel aria-hidden="true">1</span> What you're building (link if it exists)</li>
+          <li><span data-contactlabel aria-hidden="true">2</span> Your deadline (real, not aspirational)</li>
+          <li><span data-contactlabel aria-hidden="true">3</span> What "done" means (in one sentence)</li>
+        </ol>
+
+        <div id="contactActions">
+          <a id="emailLink" href="mailto:vi@vitek.digital">vi@vitek.digital</a>
+          <button id="copyTemplate" type="button">Copy template</button>
+        </div>
+
+        <textarea id="templateText" class="sr-only" readonly aria-label="Email template">Hi Vi,
+
+1) What I'm building:
+[link + 1–2 lines]
+
+2) Deadline:
+[date + constraints]
+
+3) What "done" means:
+[one sentence]
+
+Budget range (optional):
+[£...]
+
+Best,
+[name]</textarea>
+
+        <!-- aria-live="polite" + aria-atomic="true" ensures the full message is announced -->
+        <p id="copyStatus" aria-live="polite" aria-atomic="true"></p>
+
+        <p id="contactSmall">
+          If you're not sure where to start, "here's what's broken" is a valid opener.
+        </p>
+      </div>
+    </section>
+
+    <footer id="footer">
+      <p>© 2026 Viola Cherchi</p>
+    </footer>
+  </main>
+
+</body>
+</html>

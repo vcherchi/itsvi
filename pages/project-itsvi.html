@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>studio &amp; experiments · Vi builds digital spaces</title>
+  <meta name="description" content="A self-built studio site in vanilla HTML, CSS and JavaScript: a studio index, a data-driven blog and a lab for prototypes. No frameworks, no build tools, no dependencies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="project.css">
+  <script src="../readable.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <a href="../index.html#work"><span aria-hidden="true">&#9664; </span>Back to the road</a>
+    <p>Level 04 &middot; Bolt</p>
+  </header>
+
+  <main id="main">
+    <article data-character="bolt">
+
+      <header>
+        <ul data-meta>
+          <li>Personal site</li>
+          <li>HTML &middot; CSS &middot; JS</li>
+          <li>2025, ongoing</li>
+        </ul>
+        <h1>studio &amp; experiments</h1>
+        <p>A self-built studio site developed in vanilla HTML, CSS and JavaScript. No frameworks, build tools or external dependencies. It is a live working environment that demonstrates control over structure, styling, rendering and client-side behaviour at platform level.</p>
+        <ul data-tags>
+          <li>Hand-coded HTML/CSS/JS</li>
+          <li>No frameworks</li>
+          <li>Personal project</li>
+          <li>Live and evolving</li>
+        </ul>
+        <p data-cover>studio &middot; blog &middot; lab &middot; studio &middot; blog &middot; lab</p>
+      </header>
+
+      <section aria-labelledby="s1">
+        <p>Stage 01 &middot; The brief</p>
+        <h2 id="s1">Self-initiated. Constraint as architecture.</h2>
+        <p>The site is built under a strict constraint: no frameworks, no package manager, no build pipeline. All structure, styling and behaviour are implemented directly in HTML, CSS and vanilla JavaScript.</p>
+        <p>The constraint exposes the full stack and keeps it under control. Layout, state, rendering and interaction are handled explicitly, which makes behaviour predictable and easier to debug. Instead of reaching for abstraction layers by default, the project focuses on understanding what those layers solve and producing the same outcomes directly.</p>
+      </section>
+
+      <section aria-labelledby="s2">
+        <p>Stage 02 &middot; Structure</p>
+        <h2 id="s2">Three distinct areas, one coherent system</h2>
+        <p>The information architecture separates three modes of output, each with its own content model and purpose.</p>
+        <ol data-steps>
+          <li>
+            <h3>Studio</h3>
+            <p>A static index linking to active projects and external destinations. Structured for direct navigation and quick scanning, clarity over promotional copy.</p>
+          </li>
+          <li>
+            <h3>Blog</h3>
+            <p>A content layer rendered from structured post data. Content is separated from presentation: metadata and excerpts are managed in JavaScript while the markup pattern stays consistent across the feed.</p>
+          </li>
+          <li>
+            <h3>Lab</h3>
+            <p>A space for prototypes, interface tests and small experiments. Each item is a contained unit, so layout and interaction ideas can be tested in isolation before being applied elsewhere.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="s3">
+        <p>Stage 03 &middot; Decisions</p>
+        <h2 id="s3">Technical and editorial decisions</h2>
+        <ul data-decisions>
+          <li>
+            <h3>Data-driven blog rendering</h3>
+            <p>Posts are defined as structured data and rendered into the DOM, not written as repeated static markup. Less duplication, consistent output, content management separated from presentation.</p>
+          </li>
+          <li>
+            <h3>Theme persistence</h3>
+            <p>Light and dark preferences are stored in localStorage and applied on load, so the interface remembers the choice across visits with minimal scripting.</p>
+          </li>
+          <li>
+            <h3>Single-stylesheet CSS system</h3>
+            <p>One external stylesheet organised into resets, design tokens, layout rules, component patterns, light-mode overrides and responsive adjustments. The cascade is part of the architecture, not a side effect.</p>
+          </li>
+          <li>
+            <h3>Semantic HTML throughout</h3>
+            <p>Header, nav, main, section, article and footer produce a logical document outline, improve accessibility and keep content structure clear.</p>
+          </li>
+          <li>
+            <h3>No-dependency architecture</h3>
+            <p>No external dependencies means a minimal runtime and none of the maintenance overhead of package updates, build tooling or third-party abstractions. All behaviour is authored directly and stays inspectable.</p>
+          </li>
+          <li>
+            <h3>Iterative deployment</h3>
+            <p>The site is maintained live and updated incrementally. New patterns, experiments and content structures are tested in production rather than developed in isolation.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="s4" data-outcome>
+        <p>Level clear</p>
+        <h2 id="s4">Outcome</h2>
+        <p>A live production site maintained without external tooling or dependencies. It demonstrates practical control over document structure, styling systems, DOM manipulation, client-side state and iterative front-end development using core web technologies alone.</p>
+        <ul data-cloud>
+          <li>HTML5</li>
+          <li>CSS3</li>
+          <li>Vanilla JS (ES6+)</li>
+          <li>No frameworks</li>
+          <li>Responsive design</li>
+          <li>Web performance</li>
+          <li>Semantic markup</li>
+          <li>Accessibility</li>
+          <li>Content modelling</li>
+        </ul>
+      </section>
+
+      <p data-cta>
+        <a href="https://purpledesigns.co.uk/itsvi">Visit the studio site</a>
+      </p>
+
+    </article>
+
+    <nav aria-label="Projects">
+      <a rel="prev" href="project-wrp.html"><span aria-hidden="true">&#9664; </span>The Web Rebellion Project</a>
+      <a rel="next" href="project-how-and-why.html">How &amp; Why<span aria-hidden="true"> &#9654;</span></a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Viola Cherchi</p>
+    <p>Built with HTML, CSS and JavaScript. No engines, no frameworks.</p>
+    <a href="../index.html">Back to the start</a>
+  </footer>
+
+  <!-- Reading switch. A real switch (checkbox, role=switch) that flips every typeface
+       to Atkinson Hyperlegible with wider spacing and no all-caps.
+       Works with CSS alone; readable.js only remembers the choice. -->
+  <aside id="readable" aria-label="Reading options">
+    <input type="checkbox" id="readableToggle" role="switch">
+    <label for="readableToggle">Easy read</label>
+  </aside>
+
+</body>
+</html>

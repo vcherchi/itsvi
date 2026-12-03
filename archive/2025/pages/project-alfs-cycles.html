@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alf's Cycles — Viola Cherchi</title>
+
+  <script>
+    (function () {
+      try {
+        const s = localStorage.getItem("theme");
+        const p = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = s || (p ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="project.css" />
+  <script src="project.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav id="topbar" aria-label="Page navigation">
+    <a id="topbarBack" href="../index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M10 3L5 8l5 5"/>
+      </svg>
+      Back to portfolio
+    </a>
+    <span id="topbarTitle" aria-hidden="true">Alf's Cycles</span>
+    <button id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">Dark</button>
+  </nav>
+
+  <main id="main">
+
+    <header id="projectHero">
+      <div id="projectEyebrow">
+        <span>Small business website</span>
+        <span>HTML · CSS</span>
+        <span>MA Web Design · 2026</span>
+      </div>
+
+      <h1 id="projectTitle">Alf's Cycles</h1>
+
+      <p id="projectLead">
+        A fully responsive marketing website for a fictional independent bicycle shop, designed and built without frameworks, templates, or CSS utilities. The project focuses on content-first planning, mobile-first implementation, and semantic HTML, supported by a single, structured stylesheet.
+      </p>
+
+      <div id="projectMeta">
+        <span>HTML · CSS</span>
+        <span>Mobile-first</span>
+        <span>No frameworks</span>
+        <span>Semantic HTML</span>
+        <span>Accessibility</span>
+      </div>
+    </header>
+
+    <div id="projectCover">
+      <div role="img" aria-label="Alf's Cycles website screenshot">
+        Alf's Cycles
+      </div>
+    </div>
+
+    <div id="projectBody">
+
+      <div class="reveal">
+        <p>The brief</p>
+        <div>
+          <h2>Marketing-focused information architecture</h2>
+          <p>
+            The brief defined a marketing website rather than an e-commerce platform. The primary objective was to drive in-store visits, which required a different approach to structure and prioritisation. Users need to quickly understand what the shop offers, where it is located, and when it is open.
+          </p>
+          <p>
+            This informed all decisions: key information such as location and opening hours is surfaced immediately, services are prioritised over products, and the path from landing to finding directions is kept direct. The information architecture drives the layout, and the layout drives the implementation.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Process</p>
+        <div>
+          <h2>Content-first and mobile-first approach</h2>
+
+          <div data-steps>
+            <div data-step>
+              <span>01</span>
+              <div>
+                <h3>Content structure and hierarchy</h3>
+                <p>The content model was defined in plain text before any design work. User priorities were mapped in sequence: services offered, location, opening times, and supporting information. This structure directly informed the layout.</p>
+              </div>
+            </div>
+            <div data-step>
+              <span>02</span>
+              <div>
+                <h3>Sitemap definition</h3>
+                <p>The site is organised into five pages: Home, Bikes, Servicing, About, and Find Us. Each page serves a single primary purpose, aligned with a specific user task, avoiding unnecessary or redundant sections.</p>
+              </div>
+            </div>
+            <div data-step>
+              <span>03</span>
+              <div>
+                <h3>Mobile-first implementation</h3>
+                <p>Layouts were developed for smaller screens first and progressively enhanced using min-width media queries. This approach enforces content prioritisation and results in a more robust and adaptable layout.</p>
+              </div>
+            </div>
+            <div data-step>
+              <span>04</span>
+              <div>
+                <h3>Typography system</h3>
+                <p>A system font stack was used to avoid render-blocking requests and layout shifts. Heading hierarchy is defined semantically, and spacing and line height are tuned for readability and efficient scanning.</p>
+              </div>
+            </div>
+            <div data-step>
+              <span>05</span>
+              <div>
+                <h3>Image optimisation</h3>
+                <p>Images were manually selected, cropped, and compressed, and served in modern formats where supported. Object-fit ensures consistent presentation across breakpoints, and all images include descriptive alt text for accessibility.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Decisions</p>
+        <div>
+          <h2>Design and technical decisions</h2>
+
+          <div data-decisions>
+            <div data-card>
+              <span>Colour and contrast</span>
+              <p>A dark base with a yellow accent (#F5C842) ensures strong contrast and clear visual hierarchy. The accent colour is used selectively to highlight key content and guide attention.</p>
+            </div>
+            <div data-card>
+              <span>CSS architecture</span>
+              <p>The site uses a single external stylesheet, structured with a reset and clearly defined sections. Styling relies on the cascade, element selectors, and inheritance, rather than utility classes or frameworks.</p>
+            </div>
+            <div data-card>
+              <span>Semantic HTML</span>
+              <p>Structural elements such as &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;section&gt;, and &lt;footer&gt; are used consistently to produce a logical and accessible document outline.</p>
+            </div>
+            <div data-card>
+              <span>Accessibility</span>
+              <p>Colour contrast meets WCAG AA standards, interactive elements are keyboard accessible, and focus states are visible. Accessibility considerations are integrated from the start rather than applied retrospectively.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Outcome</p>
+        <div>
+          <h2>Outcome</h2>
+
+          <div class="outcome-banner">
+            <p>A five-page responsive website built without frameworks or templates. The project demonstrates structured content planning, mobile-first CSS, semantic HTML, accessibility, and performance-aware image handling, with all decisions aligned to the original brief.</p>
+          </div>
+
+          <div data-cloud>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Mobile-first</span>
+            <span>Responsive design</span>
+            <span>Accessibility</span>
+            <span>Semantic markup</span>
+            <span>Content strategy</span>
+            <span>Performance</span>
+            <span>Image optimisation</span>
+          </div>
+
+          <a href="https://purpledesigns.co.uk/design-for-the-web-content/small-business-site/index.html"
+             target="_blank" rel="noopener" data-cta>
+            Visit the live site
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 7h10M7 2l5 5-5 5"/>
+            </svg>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <nav id="projectNav" aria-label="Project navigation">
+      <a href="project-how-and-why.html">
+        <span>← Previous</span>
+        <span>How &amp; Why</span>
+      </a>
+      <a href="project-wrp.html">
+        <span>Next →</span>
+        <span>Web Rebellion</span>
+      </a>
+    </nav>
+
+  </main>
+
+</body>
+</html>

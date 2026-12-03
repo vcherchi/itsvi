@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Web Rebellion Project — Viola Cherchi</title>
+
+  <script>
+    (function () {
+      try {
+        const s = localStorage.getItem("theme");
+        const p = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = s || (p ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="project.css" />
+  <script src="project.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav id="topbar" aria-label="Page navigation">
+    <a id="topbarBack" href="../index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M10 3L5 8l5 5"/>
+      </svg>
+      Back to portfolio
+    </a>
+    <span id="topbarTitle" aria-hidden="true">Web Rebellion Project</span>
+    <button id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">Dark</button>
+  </nav>
+
+  <main id="main">
+
+    <header id="projectHero">
+      <div id="projectEyebrow">
+        <span>Major Project</span>
+        <span>UX Research · Visual Direction</span>
+        <span>MA Web Design · In progress</span>
+      </div>
+
+      <h1 id="projectTitle">The Web Rebellion Project</h1>
+
+      <p id="projectLead">
+        A self-initiated MA major project investigating visual conformity in modern web design.
+        The work combines UX research with experimental visual systems to test how far disruption
+        can be introduced without breaking usability. The outcome is a structured, testable
+        exploration of controlled instability in interface design.
+      </p>
+
+      <div id="projectMeta">
+        <span>Self-initiated</span>
+        <span>Non-commercial</span>
+        <span>UX Research</span>
+        <span>Brand direction</span>
+        <span>MA Major Project</span>
+        <span>Site coming soon</span>
+      </div>
+    </header>
+
+    <div id="projectCover">
+      <div data-manifesto role="img" aria-label="The Web Rebellion Project — site in progress">
+        the web is broken · design is too safe · this is intentional
+      </div>
+    </div>
+
+    <div id="projectBody">
+
+      <div class="reveal">
+        <p>The brief</p>
+        <div>
+          <h2>Defined problem, testable response</h2>
+
+          <p>
+            Contemporary web design is increasingly standardised. Common layouts, predictable
+            interaction patterns, and framework-driven outputs improve efficiency, but reduce
+            authorship and visual diversity.
+          </p>
+
+          <p>
+            This project examines whether designers are making intentional decisions or defaulting
+            to established patterns because they are safe and widely accepted.
+          </p>
+
+          <p>
+            The response is not purely visual. The site is designed as a controlled experiment:
+            introducing disruption while maintaining usability. The objective is not to reject
+            conventions entirely, but to identify where deviation is possible without breaking
+            comprehension.
+          </p>
+
+          <p>
+            UX research is used to structure this process, turning a subjective critique into a
+            measurable design problem.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>UX research</p>
+        <div>
+          <h2>UX as a control system for experimentation</h2>
+
+          <p>
+            UX methodology is used to validate experimental design decisions rather than constrain them.
+            It provides a framework for testing whether unconventional interfaces remain understandable.
+          </p>
+
+          <p>
+            The research is structured around four objectives:
+          </p>
+
+          <p>
+            • Measure user tolerance for non-standard layouts and interactions  
+            • Identify where unpredictability becomes friction  
+            • Understand how users interpret disrupted hierarchy  
+            • Define thresholds between engaging disruption and usability failure  
+          </p>
+
+          <p>
+            These objectives ensure that design decisions are based on observed behaviour rather than assumption.
+          </p>
+
+          <div data-steps>
+            <div data-step>
+              <span>01</span>
+              <div>
+                <h3>Audience definition</h3>
+                <p>
+                  The project targets designers and creatives familiar with current design patterns.
+                  This allows testing at a higher level of visual literacy, where deviation from norms
+                  is more noticeable and meaningful.
+                </p>
+
+                <p>
+                  Personas represent different tolerance levels: rule-seeking designers, strategic
+                  creatives, and experimental practitioners. These profiles guide decisions around
+                  clarity, disruption, and interaction.
+                </p>
+              </div>
+            </div>
+
+            <div data-step>
+              <span>02</span>
+              <div>
+                <h3>Empathy mapping</h3>
+                <p>
+                  Empathy maps capture user reactions to unconventional interfaces, including both
+                  engagement (“this feels different”) and friction (“I don’t know where to click”).
+                </p>
+
+                <p>
+                  These insights inform hierarchy, navigation cues, and the placement of disruptive
+                  elements within the layout.
+                </p>
+              </div>
+            </div>
+
+            <div data-step>
+              <span>03</span>
+              <div>
+                <h3>Journey mapping</h3>
+                <p>
+                  The user journey is mapped across six stages: entry, orientation, exploration,
+                  friction, engagement, and exit.
+                </p>
+
+                <p>
+                  Each stage defines acceptable behaviour. Orientation must remain clear. Exploration
+                  can introduce disruption. Friction is only valid when it contributes to understanding.
+                </p>
+              </div>
+            </div>
+
+            <div data-step>
+              <span>04</span>
+              <div>
+                <h3>Hypothesis-led prototyping</h3>
+                <p>
+                  Prototypes are built to test specific levels of disruption rather than visual preference.
+                </p>
+
+                <p>
+                  Light Rebellion maintains conventional structure. Structured Rebellion introduces
+                  controlled deviation. Full Anarchy pushes unpredictability to failure point.
+                </p>
+
+                <p>
+                  Comparing these variants establishes where usability breaks.
+                </p>
+              </div>
+            </div>
+
+            <div data-step>
+              <span>05</span>
+              <div>
+                <h3>RITE usability testing</h3>
+                <p>
+                  Testing follows the RITE method, allowing immediate iteration after each session.
+                </p>
+
+                <p>
+                  Evaluation focuses on time to orientation, task completion, comprehension,
+                  and emotional response. This enables rapid refinement based on real user behaviour.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Visual direction</p>
+        <div>
+          <h2>Visual systems evaluated against intent</h2>
+
+          <p>
+            Two complete visual systems were developed and evaluated based on how effectively they
+            embed the project’s critique into the interface.
+          </p>
+
+          <div data-decisions>
+            <div data-card>
+              <span>System Corruption</span>
+              <p>
+                Disrupted layout, compressed manifesto strips, and structural instability.
+                The interface itself becomes the critique. Risk: misinterpreted as broken UX.
+              </p>
+            </div>
+
+            <div data-card>
+              <span>Anti-Design</span>
+              <p>
+                Print-inspired aesthetic referencing zine culture. The rebellion is expressed
+                stylistically rather than structurally. Risk: insufficient disruption for the target audience.
+              </p>
+            </div>
+
+            <div data-card>
+              <span>Selected direction</span>
+              <p>
+                System Corruption was selected because it embeds the critique within the system itself.
+                The interface is not describing the problem; it is demonstrating it.
+              </p>
+            </div>
+
+            <div data-card>
+              <span>Core design problem</span>
+              <p>
+                Controlled instability: introducing disruption while preserving comprehension.
+                This is treated as a measurable threshold, tested through prototyping and usability evaluation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Influences</p>
+        <div>
+          <h2>Positioning within the web landscape</h2>
+          <p>
+            The project draws from art-directed web design, zine publishing, and neo-brutalist
+            aesthetics, where design is used as a form of expression rather than optimisation.
+            Reference sites such as Stuff &amp; Nonsense and Heydon Works demonstrate strong
+            editorial voice without reliance on templates or standardised patterns.
+          </p>
+
+          <div data-cloud>
+            <span>Neo-brutalism</span>
+            <span>Zine culture</span>
+            <span>Punk publishing</span>
+            <span>Art-directed web</span>
+            <span>Anti-template</span>
+            <span>Digital manifesto</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Status</p>
+        <div>
+          <h2>Status</h2>
+
+          <div class="outcome-banner">
+            <p>
+              Research phase complete, including personas, empathy mapping, journey mapping,
+              and hypothesis definition. Visual direction selected and validated through critique.
+              Build in progress, with the final site to be delivered as part of the MA Major Project.
+            </p>
+          </div>
+
+          <div data-cloud>
+            <span>UX Research</span>
+            <span>Personas</span>
+            <span>Empathy mapping</span>
+            <span>Journey mapping</span>
+            <span>Prototyping</span>
+            <span>Usability testing</span>
+            <span>Brand direction</span>
+            <span>Visual systems</span>
+            <span>Critical thinking</span>
+          </div>
+          <a href="https://youdidntdesignthis.com"
+             target="_blank" rel="noopener" data-cta>
+            Visit the site
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 7h10M7 2l5 5-5 5"/>
+            </svg>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <nav id="projectNav" aria-label="Project navigation">
+      <a href="project-alfs-cycles.html">
+        <span>← Previous</span>
+        <span>Alf's Cycles</span>
+      </a>
+      <a href="project-itsvi.html">
+        <span>Next →</span>
+        <span>itsvi.com</span>
+      </a>
+    </nav>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How &amp; Why — Viola Cherchi</title>
+
+  <script>
+    (function () {
+      try {
+        const s = localStorage.getItem("theme");
+        const p = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = s || (p ? "dark" : "light");
+      } catch (e) {}
+    })();
+  </script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="project.css" />
+  <script src="project.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <nav id="topbar" aria-label="Page navigation">
+    <a id="topbarBack" href="../index.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <path d="M10 3L5 8l5 5"/>
+      </svg>
+      Back to portfolio
+    </a>
+    <span id="topbarTitle" aria-hidden="true">How &amp; Why</span>
+    <button id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">Dark</button>
+  </nav>
+
+  <main id="main">
+
+    <header id="projectHero">
+      <div id="projectEyebrow">
+        <span>Typesetting</span>
+        <span>HTML · CSS only</span>
+        <span>MA Web Design</span>
+      </div>
+
+      <h1 id="projectTitle">How &amp; Why</h1>
+
+      <p id="projectLead">
+        A typesetting project developed for the MA Web Design programme, built using HTML and CSS only. No images, JavaScript, or frameworks were used. The work focuses on how typography, spacing, and colour can carry meaning and structure a reading experience. The layout translates the core argument of the text into a visual system, exploring the relationship between craft (How) and purpose (Why).
+      </p>
+
+      <div id="projectMeta">
+        <span>HTML · CSS only</span>
+        <span>No images</span>
+        <span>Typography-led</span>
+        <span>MA project</span>
+      </div>
+    </header>
+
+    <div id="projectCover">
+      <div role="img" aria-label="How and Why typesetting project">
+        How &amp; Why
+      </div>
+    </div>
+
+    <div id="projectBody">
+
+      <div class="reveal">
+        <p>The brief</p>
+        <div>
+          <h2>Typography as a functional design tool</h2>
+          <p>
+            The brief required presenting a long-form text using only typography, spacing, and colour. No images or decorative elements were permitted. The source material was Chapter 1 of Frank Chimero’s <em>The Shape of Design</em>, which explores the tension between How (execution) and Why (intent).
+          </p>
+          <p>
+            This constraint shifts typography from a supporting role to the primary design system. Every decision must contribute to clarity, hierarchy, and meaning, rather than visual decoration.
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Concept</p>
+        <div>
+          <h2>Translating concept into layout</h2>
+          <p>
+            The layout is based on Chimero’s idea of moving between close work (How) and reflective distance (Why). This is expressed through two distinct typographic and spatial modes.
+          </p>
+
+          <div data-steps>
+            <div data-step>
+              <span>01</span>
+              <div>
+                <h3>Dense layout for execution (How)</h3>
+                <p>Narrow columns, tighter line height (1.35), and reduced spacing create a compact reading experience. This reflects focused, detail-driven work and keeps the reader close to the content.</p>
+              </div>
+            </div>
+            <div data-step>
+              <span>02</span>
+              <div>
+                <h3>Open layout for reflection (Why)</h3>
+                <p>Wider margins, increased line height (1.8+), and more generous spacing create a slower, more reflective reading pace. This gives the reader space to step back and consider the text.</p>
+              </div>
+            </div>
+            <div data-step>
+              <span>03</span>
+              <div>
+                <h3>Typeface pairing as system</h3>
+                <p>Playfair Display is used for Why, supporting a more reflective tone. Inter is used for How, prioritising clarity and function. The pairing reinforces the conceptual split across the layout.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Decisions</p>
+        <div>
+          <h2>Key design decisions</h2>
+
+          <div data-decisions>
+            <div data-card>
+              <span>Typeface selection</span>
+              <p>Playfair Display (Why) and Inter (How) are supported by fallback stacks to maintain consistency across environments. The distinction between the two roles remains clear even if primary fonts fail to load.</p>
+            </div>
+            <div data-card>
+              <span>Colour system</span>
+              <p>The palette (ink blue, ivory, soft grey) supports readability and contrast while reinforcing the conceptual split between production and reflection. All combinations were checked against WCAG AA standards.</p>
+            </div>
+            <div data-card>
+              <span>No images constraint</span>
+              <p>Removing imagery ensures that layout and typography carry the full communicative load. Spacing, hierarchy, and rhythm become the primary tools for structuring meaning.</p>
+            </div>
+            <div data-card>
+              <span>Three-page structure</span>
+              <p>The project is divided into Text, Author, and Reflection. Each section shifts in density and pacing, guiding the user from close reading to broader interpretation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Process</p>
+        <div>
+          <h2>Process</h2>
+          <div data-steps>
+            <div data-step>
+              <span>01</span>
+              <div>
+                <h3>Text analysis</h3>
+                <p>The text was analysed to identify shifts in tone and structure, informing where the layout should tighten or open.</p>
+              </div>
+            </div>
+            <div data-step>
+              <span>02</span>
+              <div>
+                <h3>System definition</h3>
+                <p>A dual-layout system was defined based on proximity and distance, applied consistently across all pages.</p>
+              </div>
+            </div>
+            <div data-step>
+              <span>03</span>
+              <div>
+                <h3>Palette testing</h3>
+                <p>Multiple palettes were tested against accessibility standards and refined to support both readability and concept.</p>
+              </div>
+            </div>
+            <div data-step>
+              <span>04</span>
+              <div>
+                <h3>Build</h3>
+                <p>The site was built using semantic HTML and a single CSS file. It is fully responsive, using flexible layouts and relative units without relying on JavaScript or frameworks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <p>Outcome</p>
+        <div>
+          <h2>Outcome</h2>
+
+          <div class="outcome-banner">
+            <p>The final outcome is a typographic system that communicates the argument of the source text through layout and structure. Each design decision is intentional and supports readability, hierarchy, and conceptual clarity within a constrained environment.</p>
+          </div>
+
+          <div data-cloud>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>Typography</span>
+            <span>Responsive layout</span>
+            <span>Playfair Display</span>
+            <span>Inter</span>
+            <span>Colour theory</span>
+            <span>Content hierarchy</span>
+          </div>
+
+          <a href="https://purpledesigns.co.uk/applied-art-for-the-web/how-and-why-site/index.html"
+             target="_blank" rel="noopener" data-cta>
+            Read the site
+            <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2 7h10M7 2l5 5-5 5"/>
+            </svg>
+            <span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <nav id="projectNav" aria-label="Project navigation">
+      <a href="project-itsvi.html">
+        <span>← Previous</span>
+        <span>itsvi.com</span>
+      </a>
+      <a href="project-alfs-cycles.html">
+        <span>Next →</span>
+        <span>Alf's Cycles</span>
+      </a>
+    </nav>
+
+  </main>
+
+</body>
+</html>

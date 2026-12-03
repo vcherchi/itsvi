@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The item shop: iPad planners and downloads by Vi</title>
+  <meta name="description" content="A small shop on itsvi.com. Undated thirteen-week planners for iPad and short downloads for people who build websites and run small businesses, from Viola Cherchi.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Press+Start+2P&amp;family=VT323&amp;display=swap">
+
+  <!-- The site's own stylesheet first, so every token and the reading switch carry over. -->
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="shop.css">
+  <script src="../readable.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header id="stall">
+    <div>
+      <a href="../"><span aria-hidden="true">◀</span> Back to the road</a>
+      <p>Side quest</p>
+      <h1>The item shop</h1>
+      <div data-speech>
+        <p>VI</p>
+        <p>Welcome in. Everything on these shelves came out of real work. Small prices, and it's all yours to keep.</p>
+        <p>Paperbacks are on the way. <a href="#contact">Join the queue</a> and I'll tell you first.</p>
+      </div>
+    </div>
+
+    <!-- The stall: a visual layer only. Every item it shows is written out below. -->
+    <svg viewBox="0 0 120 78" aria-hidden="true" shape-rendering="crispEdges">
+      <!-- Posts -->
+      <path fill="#6b4a2b" d="M13 26h3v52h-3zM104 26h3v52h-3z"/>
+      <!-- Vi, on the same 12 by 20 grid as the sprite in the contact box -->
+      <g transform="translate(54 37)">
+        <path fill="#3fa9f5" d="M4 0h4v1H4zM3 1h6v1H3zM2 2h8v1H2zM2 3h2v1H2zM5 3h2v1H5zM8 3h2v1H8zM2 4h1v2H2zM9 4h1v2H9z"/>
+        <path fill="#1f7fc4" d="M4 3h1v1H4zM7 3h1v1H7z"/>
+        <path fill="#f2b48f" d="M3 4h6v1H3zM3 5h1v1H3zM5 5h2v1H5zM8 5h1v1H8zM3 6h6v1H3zM4 7h4v2H4zM1 12h1v1H1zM10 12h1v1h-1z"/>
+        <path fill="#0b0b0e" d="M4 5h1v1H4zM7 5h1v1H7z"/>
+        <path fill="#d9916b" d="M3 7h1v1H3zM8 7h1v1H8z"/>
+        <path fill="#ffd23f" d="M3 9h6v1H3zM2 10h8v1H2zM1 11h10v1H1zM3 12h6v2H3z"/>
+        <path fill="#e0ad1f" d="M2 12h1v2H2zM9 12h1v2H9z"/>
+        <path fill="#3b4a8c" d="M3 14h6v3H3z"/>
+      </g>
+      <!-- Awning stripes, then the scalloped edge -->
+      <path fill="#ff4d5a" d="M8 16h8v12H8zM24 16h8v12h-8zM40 16h8v12h-8zM56 16h8v12h-8zM72 16h8v12h-8zM88 16h8v12h-8zM104 16h8v12h-8zM8 28h8v3H8zM24 28h8v3h-8zM40 28h8v3h-8zM56 28h8v3h-8zM72 28h8v3h-8zM88 28h8v3h-8zM104 28h8v3h-8z"/>
+      <path fill="#f6f1e8" d="M16 16h8v12h-8zM32 16h8v12h-8zM48 16h8v12h-8zM64 16h8v12h-8zM80 16h8v12h-8zM96 16h8v12h-8zM16 28h8v3h-8zM32 28h8v3h-8zM48 28h8v3h-8zM64 28h8v3h-8zM80 28h8v3h-8zM96 28h8v3h-8z"/>
+      <path fill="#0b0b0e" d="M8 15h104v1H8z"/>
+      <!-- Sign -->
+      <path fill="#0b0b0e" d="M26 2h68v13H26z"/>
+      <text x="60" y="11" text-anchor="middle" fill="#ffd23f" font-size="5">ITEM SHOP</text>
+      <!-- Stock on the counter: the three planners and a download -->
+      <path fill="#f7c600" d="M20 43h9v12h-9z"/>
+      <path fill="#111" d="M22 45h1v8h-1zM25 45h2v1h-2zM26 46h1v3h-1zM25 49h2v1h-2zM26 50h1v2h-1zM25 52h2v1h-2z"/>
+      <path fill="#fbf7ef" d="M31 43h9v12h-9z"/>
+      <path fill="#ff5c8a" d="M33 45h4v1h-4zM33 45h1v4h-1zM33 49h5v1h-5z"/>
+      <path fill="#2341d6" d="M35 47h4v1h-4zM38 47h1v5h-1zM34 51h5v1h-5zM34 49h1v3h-1z"/>
+      <path fill="#0f4b3e" d="M77 43h9v12h-9z"/>
+      <path fill="#ee5a2b" d="M78 50h7v5h-7z"/>
+      <path fill="#f9de8c" d="M79 51h5v4h-5z"/>
+      <path fill="#ee5a2b" d="M80 52h3v3h-3z"/>
+      <path fill="#f6f1e8" d="M90 48h10v7H90z"/>
+      <path fill="#d9cdb8" d="M90 48h2v7h-2zM98 48h2v7h-2z"/>
+      <path fill="#0b0b0e" d="M93 50h4v1h-4zM93 52h4v1h-4z"/>
+      <!-- Counter -->
+      <path fill="#6b4a2b" d="M10 55h100v3H10z"/>
+      <path fill="#a67c52" d="M12 58h96v20H12z"/>
+      <path fill="#8a6440" d="M12 64h96v1H12zM12 71h96v1H12zM30 58h1v6h-1zM70 58h1v6h-1zM50 65h1v6h-1zM90 65h1v6h-1zM26 72h1v6h-1zM64 72h1v6h-1z"/>
+    </svg>
+  </header>
+
+  <hr>
+
+  <!-- ===========================================================
+       ADDING A PAPERBACK
+       Each planner has a data-paperback line that points to the queue.
+       Swap its link for the paperback's own link and new wording:
+       <a href="...">Buy the paperback</a>
+       =========================================================== -->
+  <main id="main">
+
+    <section id="planners" aria-labelledby="plannersTitle">
+      <p>Shelf 01</p>
+      <h2 id="plannersTitle">Planners</h2>
+      <p>Three planners for iPad, each covering thirteen weeks. They're undated, so you can start on any Monday and use them again every quarter. Paperbacks will follow.</p>
+      <ol data-shelf="planners">
+        <li>
+          <article>
+            <figure>
+              <img src="img/thirteen.webp" width="672" height="960" loading="lazy" alt="Cover of Thirteen: a huge black 13 on chrome yellow, above a strip of cells numbered 01 to 13.">
+              <figcaption>In stock</figcaption>
+            </figure>
+            <p>A quarter, run like a timetable.</p>
+            <h3>Thirteen</h3>
+            <dl>
+              <div><dt>For</dt><dd>Freelancers and solo studios</dd></div>
+              <div><dt>Inside</dt><dd>A weekly timetable, three aims, and a money strip for invoiced, paid in and chasing</dd></div>
+              <div><dt>Format</dt><dd>iPad PDF in landscape, with tabs that jump to any week. Works in GoodNotes, Notability and similar apps</dd></div>
+            </dl>
+            <p><a href="img/thirteen-week.webp">See a week spread <span class="sr-only">from Thirteen</span></a></p>
+            <p data-buy><data value="12">£12</data> <a href="https://buy.stripe.com/7sY7sK9hBfmC5iv9zobQY07">Buy <span class="sr-only">Thirteen for iPad</span></a> <small data-paperback><a href="#contact">Paperback coming soon</a></small></p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <figure>
+              <img src="img/and.webp" width="672" height="960" loading="lazy" alt="Cover of And: two oversized ampersands, one pink and one blue, overlapping on warm white.">
+              <figcaption>In stock</figcaption>
+            </figure>
+            <p>The day job &amp; the side project &amp; the family &amp; you.</p>
+            <h3>And</h3>
+            <dl>
+              <div><dt>For</dt><dd>People with more than one job</dd></div>
+              <div><dt>Inside</dt><dd>Three lanes you name yourself, and a weekly look at where they meet</dd></div>
+              <div><dt>Format</dt><dd>iPad PDF in landscape, with tabs that jump to any week. Works in GoodNotes, Notability and similar apps</dd></div>
+            </dl>
+            <p><a href="img/and-week.webp">See a week spread <span class="sr-only">from And</span></a></p>
+            <p data-buy><data value="12">£12</data> <a href="https://buy.stripe.com/eVqeVc1P9eiycKXh1QbQY08">Buy <span class="sr-only">And for iPad</span></a> <small data-paperback><a href="#contact">Paperback coming soon</a></small></p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <figure>
+              <img src="img/season.webp" width="672" height="960" loading="lazy" alt="Cover of Season: the title in heavy cream type on deep green, above a rising sun made of thirteen orange and yellow rings.">
+              <figcaption>In stock</figcaption>
+            </figure>
+            <p>Next year, remember.</p>
+            <h3>Season</h3>
+            <dl>
+              <div><dt>For</dt><dd>B&amp;B owners</dd></div>
+              <div><dt>Inside</dt><dd>Arrivals, departures, breakfasts and takings, and a weekly note to yourself for next year</dd></div>
+              <div><dt>Format</dt><dd>iPad PDF in landscape, with tabs that jump to any week. Works in GoodNotes, Notability and similar apps</dd></div>
+            </dl>
+            <p><a href="img/season-week.webp">See a week spread <span class="sr-only">from Season</span></a></p>
+            <p data-buy><data value="15">£15</data> <a href="https://buy.stripe.com/3cI14m8dx2zQdP1bHwbQY09">Buy <span class="sr-only">Season for iPad</span></a> <small data-paperback><a href="#contact">Paperback coming soon</a></small></p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <section id="downloads" aria-labelledby="downloadsTitle">
+      <p>Shelf 02</p>
+      <h2 id="downloadsTitle">Downloads</h2>
+      <p>Short PDFs you can print or keep on a screen. Each one comes from work I do every week.</p>
+      <ol data-shelf="downloads">
+        <li>
+          <article>
+            <figure>
+              <img src="img/cascade.webp" width="420" height="594" loading="lazy" alt="First page of The Cascade Cheat Sheet.">
+              <figcaption>In stock</figcaption>
+            </figure>
+            <p>Modern CSS on four pages.</p>
+            <h3>The Cascade Cheat Sheet</h3>
+            <dl>
+              <div><dt>For</dt><dd>People who hand-code their CSS</dd></div>
+              <div><dt>Inside</dt><dd>@layer, :where(), :has(), clamp(), container queries and logical properties, with patterns you can paste</dd></div>
+              <div><dt>Format</dt><dd>A4 PDF, 4 pages</dd></div>
+            </dl>
+            <p data-buy><data value="5">£5</data> <a href="https://buy.stripe.com/bJe4gyfFZa2i26jbHwbQY0a">Buy <span class="sr-only">The Cascade Cheat Sheet</span></a></p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <figure>
+              <img src="img/wcag.webp" width="420" height="594" loading="lazy" alt="First page of the WCAG 2.2 Launch Checklist.">
+              <figcaption>In stock</figcaption>
+            </figure>
+            <p>Every A and AA criterion in plain English.</p>
+            <h3>WCAG 2.2 Launch Checklist</h3>
+            <dl>
+              <div><dt>For</dt><dd>Designers and front-end developers</dd></div>
+              <div><dt>Inside</dt><dd>A keyboard, zoom and screen reader pass, all 55 A and AA checks, and a sign-off box</dd></div>
+              <div><dt>Format</dt><dd>A4 PDF, 4 pages</dd></div>
+            </dl>
+            <p data-buy><data value="5">£5</data> <a href="https://buy.stripe.com/cNi7sK9hB4HYbGT6ncbQY0b">Buy <span class="sr-only">the WCAG 2.2 Launch Checklist</span></a></p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <figure>
+              <img src="img/audit.webp" width="420" height="594" loading="lazy" alt="First page of the Website Self-Audit.">
+              <figcaption>Free</figcaption>
+            </figure>
+            <p>Would you happily send the link?</p>
+            <h3>Website Self-Audit</h3>
+            <dl>
+              <div><dt>For</dt><dd>Small business owners</dd></div>
+              <div><dt>Inside</dt><dd>Five warning signs, twenty-five plain-English checks, and a score that shows what to fix first</dd></div>
+              <div><dt>Format</dt><dd>A4 PDF, 4 pages</dd></div>
+            </dl>
+            <p data-buy><data value="0">Free</data> <a href="audit.html">Get it free <span class="sr-only">: the Website Self-Audit</span></a></p>
+          </article>
+        </li>
+        <li>
+          <article>
+            <figure>
+              <img src="img/brief.webp" width="420" height="594" loading="lazy" alt="First page of the Three-Part Brief Kit.">
+              <figcaption>In stock</figcaption>
+            </figure>
+            <p>What, when, and what done means.</p>
+            <h3>Three-Part Brief Kit</h3>
+            <dl>
+              <div><dt>For</dt><dd>Freelancers and small studios</dd></div>
+              <div><dt>Inside</dt><dd>The three-part brief, a scope note, a handover note and three short emails</dd></div>
+              <div><dt>Format</dt><dd>A4 PDF, 4 pages</dd></div>
+            </dl>
+            <p data-buy><data value="5">£5</data> <a href="https://buy.stripe.com/fZu9ASdxRa2i26j12SbQY0c">Buy <span class="sr-only">the Three-Part Brief Kit</span></a></p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <section id="packs" aria-labelledby="packsTitle">
+      <p>Shelf 03</p>
+      <h2 id="packsTitle">Packs</h2>
+      <p>Two sets, grouped by who they help.</p>
+      <ul>
+        <li>
+          <h3>Freelancer pack</h3>
+          <p>Thirteen for iPad and the Three-Part Brief Kit. You save £2.</p>
+          <p data-buy><data value="15">£15</data> <a href="https://buy.stripe.com/eVq9AS65pdeu7qDfXMbQY0d">Buy <span class="sr-only">the Freelancer pack</span></a></p>
+        </li>
+        <li>
+          <h3>Builder pack</h3>
+          <p>The Cascade Cheat Sheet, the WCAG 2.2 Launch Checklist and the Three-Part Brief Kit. You save £3.</p>
+          <p data-buy><data value="12">£12</data> <a href="https://buy.stripe.com/9B64gy9hB8Ye3ancLAbQY0e">Buy <span class="sr-only">the Builder pack</span></a></p>
+        </li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <section id="contact" aria-labelledby="queueTitle">
+      <p>The queue</p>
+      <h2 id="queueTitle">Join the queue</h2>
+      <p>Paperbacks are on their way. Tell me which one you'd like, and I'll email you when it's ready.</p>
+      <div>
+        <figure><figcaption>Vi</figcaption></figure>
+        <p>You'll get one email when your paperback is ready.</p>
+
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="99f14f37-21f7-4da0-9422-68f1190da874">
+          <input type="hidden" name="subject" value="New name in the paperback queue">
+          <input type="hidden" name="from_name" value="itsvi.com shop">
+          <input type="hidden" name="redirect" value="https://itsvi.com/shop/thanks.html">
+          <!-- Honeypot: bots fill it, people never see it. -->
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <fieldset>
+            <legend>You</legend>
+            <p>
+              <label for="qName">Your name</label>
+              <input id="qName" name="name" type="text" required autocomplete="name">
+            </p>
+            <p>
+              <label for="qEmail">Your email</label>
+              <input id="qEmail" name="email" type="email" required autocomplete="email">
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your paperback</legend>
+            <ul>
+              <li><input id="wThirteen" type="checkbox" name="paperback_thirteen" value="yes"><label for="wThirteen">Thirteen</label></li>
+              <li><input id="wAnd" type="checkbox" name="paperback_and" value="yes"><label for="wAnd">And</label></li>
+              <li><input id="wSeason" type="checkbox" name="paperback_season" value="yes"><label for="wSeason">Season</label></li>
+            </ul>
+          </fieldset>
+
+          <p>
+            <button type="submit">Join the queue <span aria-hidden="true">▶</span></button>
+          </p>
+        </form>
+
+        <p>Vitek Limited uses your email to tell you when paperbacks arrive, then deletes it.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <aside id="readable" aria-label="Reading options">
+    <input type="checkbox" id="readableToggle" role="switch">
+    <label for="readableToggle">Easy read</label>
+  </aside>
+
+  <footer>
+    <p>Sold by Vitek Limited, company number 12956567, registered in England and Wales.</p>
+    <p>16 Warwick Road, London, SE20 7YL. <a href="mailto:vi@vitek.digital">vi@vitek.digital</a> <a href="terms.html">Shop terms</a></p>
+    <p>Built with HTML and CSS. No engines, no frameworks.</p>
+    <a href="../">Press start again</a>
+  </footer>
+
+</body>
+</html>

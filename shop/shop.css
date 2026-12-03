@@ -1,0 +1,356 @@
+/* =====================================================================
+   THE ITEM SHOP: a side quest off the road
+   Sits on top of ../style.css and reuses its tokens, chips, road divider,
+   speech box, contact form, reading switch and footer. Only what the
+   shop adds lives here. Mobile first. Motion is opt-in.
+   Surface rhythm: sky · cream · red · gold · ink · footer
+   ===================================================================== */
+
+/* ---------- The stall: sky above the road ---------- */
+#stall {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  width: 100%;
+  padding: var(--space-4) var(--pad) 0;
+  background: linear-gradient(var(--sky), var(--sky-low));
+  overflow: clip;
+}
+
+#stall > div {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  align-content: start;
+}
+
+/* The chips reuse the look of the game's HUD */
+#stall > div > a,
+#stall > div > p:first-of-type {
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: var(--pixel-sm);
+  line-height: 1.6;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--red);
+}
+
+#stall > div > a { margin-bottom: var(--space-4); }
+
+#stall h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 6vw, 3.2rem);
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+/* Vi speaks: the same box as the speech panel in the game */
+#stall [data-speech] {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 34rem;
+  padding: var(--space-4) var(--space-6);
+  background: var(--cream);
+  color: var(--ink);
+  border: var(--line) solid var(--ink);
+  box-shadow: var(--shadow) var(--shadow) 0 var(--ink), var(--shadow) var(--shadow) 0 3px var(--red);
+}
+
+#stall [data-speech] p:first-child {
+  font-family: var(--font-display);
+  font-size: var(--pixel-sm);
+  color: var(--red-text);
+}
+
+#stall [data-speech] p:nth-child(2) { font-size: var(--text-lg); line-height: 1.25; }
+#stall [data-speech] a { color: var(--red-text); text-underline-offset: 3px; }
+
+#stall svg {
+  justify-self: center;
+  width: min(30rem, 100%);
+  height: auto;
+  font-family: var(--font-display);
+}
+
+/* ---------- Page rhythm: chips and intros line up with the shelves ---------- */
+main > section { padding-inline: max(var(--pad), calc((100% - var(--container)) / 2)); }
+main > section > h2 + p { margin-inline: 0; }
+
+/* ---------- Shelves ---------- */
+[data-shelf] {
+  display: grid;
+  gap: var(--space-6);
+}
+
+[data-shelf] article {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--cream);
+  color: var(--ink);
+  border: var(--line) solid var(--ink);
+  box-shadow: var(--shadow) var(--shadow) 0 var(--ink);
+}
+
+/* The book stands on a slice of the world, like the character portraits */
+[data-shelf] figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-8) 26px;
+  background:
+    linear-gradient(var(--grass-deep), var(--grass-deep)) 0 100% / 100% 4px no-repeat,
+    linear-gradient(var(--grass), var(--grass)) 0 100% / 100% 14px no-repeat,
+    linear-gradient(var(--sky), var(--sky-low));
+  border: var(--line) solid var(--ink);
+}
+
+[data-shelf] img {
+  width: min(13rem, 100%);
+  height: auto;
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+[data-shelf] figcaption {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  background: var(--ink);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: var(--pixel-sm);
+  line-height: 1.6;
+}
+
+/* The item's line, set like a character's opening line */
+[data-shelf] article > figure + p {
+  font-size: var(--text-lg);
+  line-height: 1.2;
+  color: var(--red-text);
+}
+
+[data-shelf] h3 { font-size: clamp(.78rem, 2vw, 1rem); }
+
+/* Item stats */
+[data-shelf] dl {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+[data-shelf] dl > div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+[data-shelf] dt {
+  font-family: var(--font-display);
+  font-size: var(--pixel-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+[data-shelf] dd { line-height: 1.25; }
+
+/* ---------- Price and link: the same pixel button everywhere ---------- */
+[data-buy] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  margin-top: var(--space-2);
+}
+
+[data-buy] data {
+  font-family: var(--font-display);
+  font-size: var(--pixel-md);
+  line-height: 1.4;
+}
+
+[data-buy] a {
+  display: inline-block;
+  padding: var(--space-3) var(--space-4);
+  background: var(--red);
+  color: var(--ink);
+  border: var(--line) solid var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--pixel-sm);
+  line-height: 1.4;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+[data-buy] a:active { translate: 3px 3px; box-shadow: 1px 1px 0 var(--ink); }
+
+/* The paperback line sits under the price. It becomes a plain link once copies exist. */
+[data-paperback] { flex-basis: 100%; font-size: var(--text-base, 1rem); line-height: 1.3; }
+[data-buy] [data-paperback] a { all: unset; color: var(--red-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+[data-buy] [data-paperback] a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+/* A link to a week spread, inside a planner card */
+[data-shelf] article > p > a[href$=".webp"] { color: var(--red-text); text-underline-offset: 3px; }
+
+/* ---------- Shelf 02: red, like the inventory ---------- */
+#downloads {
+  background: var(--red);
+  color: var(--ink);
+}
+
+#downloads h2,
+#packs h2 { background-image: radial-gradient(circle at 4px 4px, var(--ink) 2.5px, transparent 3px); }
+
+#downloads > p:first-child { box-shadow: 3px 3px 0 var(--cream); }
+#downloads [data-buy] a { background: var(--gold); }
+
+/* ---------- Shelf 03: gold, the treasure ---------- */
+#packs {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+#packs > h2 + p { margin-bottom: var(--space-4); }
+#packs > p:first-child { box-shadow: 3px 3px 0 var(--red-deep); }
+
+#packs ul {
+  display: grid;
+  gap: var(--space-6);
+}
+
+#packs li {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--cream);
+  border: var(--line) solid var(--ink);
+  box-shadow: var(--shadow) var(--shadow) 0 var(--ink);
+}
+
+#packs h3 { font-size: clamp(.78rem, 2vw, 1rem); }
+#packs [data-buy] data { font-size: clamp(1.2rem, 4vw, 1.8rem); }
+
+/* ---------- The queue: the contact box from the home page ---------- */
+#contact fieldset ul {
+  display: grid;
+  gap: var(--space-2);
+}
+
+#contact fieldset li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 44px;
+}
+
+/* The audit form has one fieldset, so it skips the home page's numbered parts */
+#contact fieldset:only-of-type p { grid-template-columns: 1fr; }
+#contact fieldset:only-of-type p::before { content: none; }
+
+#contact input[type="checkbox"]:not(.sr-only) {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--red-deep);
+}
+
+/* ---------- Footer: the email sits inline, the last link keeps the road style ---------- */
+footer p a {
+  justify-self: auto;
+  margin-top: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--cream);
+  border-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Room for the fixed reading switch at the very end of the page */
+footer { padding-bottom: calc(var(--space-16) + var(--space-8)); }
+
+/* ---------- The small pages: thanks, audit, terms and downloads ---------- */
+#thanks {
+  min-height: 70vh;
+  display: grid;
+  align-content: center;
+  gap: var(--space-3);
+}
+
+#thanks ul { display: grid; gap: var(--space-3); }
+
+#terms { max-width: 46rem; margin-inline: auto; display: grid; gap: var(--space-3); padding-block: var(--space-12); }
+#terms > p:first-child { justify-self: start; }
+#terms h1 { font-family: var(--font-display); font-size: clamp(1.2rem, 4vw, 2rem); line-height: 1.3; }
+#terms h2 { margin-top: var(--space-6); padding-bottom: 0; background-image: none; font-size: clamp(.8rem, 2vw, 1rem); line-height: 1.5; }
+main > #terms { padding-inline: var(--pad); }
+
+/* ---------- Readable mode ---------- */
+:is(html[data-readable], html:has(#readableToggle:checked)) :is([data-shelf] figcaption, [data-shelf] dt, [data-buy] data, [data-buy] a, #stall > div > a, #stall > div > p:first-of-type) {
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* =====================================================================
+   Wider screens
+   ===================================================================== */
+@media (min-width: 640px) {
+  [data-shelf],
+  #packs ul { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 860px) {
+  #stall {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-8);
+    padding-inline: max(var(--pad), calc((100% - var(--container)) / 2));
+    padding-top: var(--space-8);
+  }
+
+  #stall > div { padding-bottom: var(--space-12); }
+  #stall svg { justify-self: end; }
+}
+
+@media (min-width: 960px) {
+  [data-shelf="planners"] { grid-template-columns: repeat(3, 1fr); }
+
+  /* Downloads lie flat: the sheet beside its details */
+  [data-shelf="downloads"] article {
+    grid-template-columns: 11rem 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: var(--space-6);
+  }
+
+  [data-shelf="downloads"] figure {
+    grid-row: 1 / -1;
+    padding: var(--space-8) var(--space-3) 26px;
+  }
+
+  [data-shelf="downloads"] article > :not(figure) { grid-column: 2; }
+}
+
+/* =====================================================================
+   Motion: opt-in only
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  [data-shelf] article {
+    transition: translate var(--duration-quick) var(--ease-out), box-shadow var(--duration-quick) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    [data-shelf] article:hover,
+    [data-shelf] article:focus-within {
+      translate: -3px -3px;
+      box-shadow: 9px 9px 0 var(--ink);
+    }
+  }
+}

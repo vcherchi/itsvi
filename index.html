@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vi builds digital spaces: a walk through the work</title>
+  <meta name="description" content="Viola Cherchi's portfolio as a playable pixel road. Walk, jump, meet one character per project, then read the rest of the story. Hand-built in HTML, CSS and JavaScript.">
+
+  <!-- Pixel display face for headings and HUD, retro terminal face for reading. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Press+Start+2P&family=VT323&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+  <!-- defer: the DOM is parsed before the game boots, and the script never blocks rendering. -->
+  <script src="game.js" defer></script>
+  <script src="readable.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===========================================================
+       THE ROAD: the hero is the game.
+       The canvas is a visual layer only. Every project, date and
+       skill it shows is written out as real HTML inside <main>.
+       tabindex="0": the section takes keyboard focus so the arrow
+       keys walk the character instead of scrolling the page.
+       =========================================================== -->
+  <section id="game" aria-labelledby="siteTitle" tabindex="0">
+
+    <header>
+      <h1 id="siteTitle">Vi builds digital spaces</h1>
+      <p>Portfolio 2026</p>
+      <a href="shop/">Item shop</a>
+      <a href="#main">Skip the game <span aria-hidden="true">&darr;</span></a>
+    </header>
+
+    <canvas id="stage" width="480" height="240" role="img"
+      aria-label="A pixel art forest path. Vi's character drops in from the sky, walks and jumps along a pebble road, collects skills and meets four characters, one for each project, before reaching a flag at the end.">
+    </canvas>
+
+    <noscript>
+      <p>The playable version needs JavaScript. Everything it shows is written out below.</p>
+    </noscript>
+
+    <!-- HUD: skills found, the current hint, and a pause for ambient motion. -->
+    <div id="hud" hidden>
+      <p><span data-count>0</span><span aria-hidden="true">/</span><span class="sr-only"> of </span>6 skills</p>
+      <p data-prompt aria-live="polite"></p>
+      <button type="button" aria-pressed="false" data-pause>Pause motion</button>
+    </div>
+
+    <!-- On-screen controls. Shown by CSS only on coarse pointers. -->
+    <div id="touch" hidden>
+      <button type="button" data-dir="left" aria-label="Walk left">&#9664;</button>
+      <button type="button" data-dir="right" aria-label="Walk right">&#9654;</button>
+      <button type="button" data-jump>Jump</button>
+      <button type="button" data-talk>Talk</button>
+    </div>
+
+    <!-- A character speaks. Non-modal: the page stays reachable. -->
+    <div id="speech" role="dialog" aria-labelledby="speechName" tabindex="-1" hidden>
+      <p id="speechName"></p>
+      <p data-text>
+        <span class="sr-only" data-full></span>
+        <span aria-hidden="true" data-typed></span>
+      </p>
+      <p>
+        <a data-link href="#work">See the project</a>
+        <button type="button" data-close>Close</button>
+      </p>
+    </div>
+
+    <!-- End of the road. -->
+    <div id="complete" role="dialog" aria-labelledby="completeTitle" tabindex="-1" hidden>
+      <p id="completeTitle">Level complete</p>
+      <p><span data-found>0</span> of 6 skills in the bag. <span data-missing></span></p>
+      <ul data-skills></ul>
+      <p>
+        <a href="#main">Continue down the road</a>
+        <button type="button" data-again>Play again</button>
+      </p>
+    </div>
+
+  </section>
+
+  <main id="main">
+
+    <!-- ===========================================================
+         LEVEL 01 · THE WORK: the characters you met, written out.
+         The first card leads: it is the live argument.
+         =========================================================== -->
+    <section id="work" aria-labelledby="workTitle">
+      <p>Level 01</p>
+      <h2 id="workTitle">Characters you met</h2>
+      <p>Four projects, four characters on the road. Here they are in plain text, for anyone who would rather read than walk.</p>
+
+      <ol>
+        <li>
+          <article>
+            <figure data-portrait="riot"><figcaption>Riot</figcaption></figure>
+            <p>You already know what this page should look like.</p>
+            <h3>The Web Rebellion Project</h3>
+            <p>A live argument about why every website looks the same. Five experiments, a teletext service and a talking console, each one picking a design assumption everyone agrees on and wrecking it on purpose. Fully WCAG 2.2 AA. No frameworks, no cookies. Built as the MA major project, awarded a First, and still running at <a href="https://youdidntdesignthis.com">youdidntdesignthis.com</a>.</p>
+            <ul data-tags>
+              <li>Live</li>
+              <li>Critical design</li>
+              <li>WCAG 2.2 AA</li>
+              <li>No frameworks</li>
+            </ul>
+            <a href="pages/project-wrp.html">Read the project</a>
+          </article>
+        </li>
+        <li>
+          <article>
+            <figure data-portrait="serif"><figcaption>Serif</figcaption></figure>
+            <p>Hoot. I care about reading.</p>
+            <h3>How &amp; Why</h3>
+            <p>Typesetting-led project focused on readability, hierarchy and pacing. Layout decisions follow the argument of the text and not decoration.</p>
+            <ul data-tags>
+              <li>Typography</li>
+              <li>HTML/CSS</li>
+              <li>MA</li>
+            </ul>
+            <a href="pages/project-how-and-why.html">Read the project</a>
+          </article>
+        </li>
+        <li>
+          <article>
+            <figure data-portrait="alf"><figcaption>Alf</figcaption></figure>
+            <p>Five pages, zero friction.</p>
+            <h3>Alf's Cycles</h3>
+            <p>Five-page responsive website designed to improve clarity and reduce friction in user navigation. Content hierarchy and layout decisions structured around user intent.</p>
+            <ul data-tags>
+              <li>HTML/CSS</li>
+              <li>A11y</li>
+              <li>Mobile-first</li>
+            </ul>
+            <a href="pages/project-alfs-cycles.html">Read the project</a>
+          </article>
+        </li>
+        <li>
+          <article>
+            <figure data-portrait="bolt"><figcaption>Bolt</figcaption></figure>
+            <p>Beep. No frameworks, no build tools, no dependencies.</p>
+            <h3>studio &amp; experiments</h3>
+            <p>A self-built studio site in vanilla HTML, CSS and JavaScript: a studio index, a data-driven blog and a lab for prototypes. Every layer of the stack handled directly, so behaviour stays predictable and inspectable.</p>
+            <ul data-tags>
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>Vanilla JS</li>
+            </ul>
+            <a href="pages/project-itsvi.html">Read the project</a>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <!-- ===========================================================
+         LEVEL 02 · THE ROAD SO FAR: the timeline as an overworld map.
+         =========================================================== -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <p>Level 02</p>
+      <h2 id="aboutTitle">The road so far</h2>
+      <p>I build digital systems that are clear, usable and built to last. Here's the short version of my life, with minimal emotional damage.</p>
+
+      <ol>
+        <li>
+          <time>1992</time>
+          <h3>Born</h3>
+          <p>Sardinia delivered a ray of sunshine with excellent hair potential. Grew up somewhere small, with a lot of time to observe and understand how things work.</p>
+          <ul data-tags>
+            <li>Sardinia</li>
+            <li>Origins</li>
+          </ul>
+        </li>
+        <li>
+          <time>1996</time>
+          <h3>Fell in love with London</h3>
+          <p>Decided my personality needed more accents. I was fascinated seeing my aunties travelling back and forth from London. When I grow up I want to be exactly like them.</p>
+          <ul data-tags>
+            <li>Curiosity</li>
+            <li>Big plans</li>
+          </ul>
+        </li>
+        <li>
+          <time>1999</time>
+          <h3>Only child era ends</h3>
+          <p>My sister arrived. Allegedly "cute", definitely a strange creature. Learned to adapt, negotiate and deal with unpredictable variables.</p>
+          <ul data-tags>
+            <li>Negotiation</li>
+            <li>Resilience</li>
+          </ul>
+        </li>
+        <li>
+          <time>2012</time>
+          <h3>Moved to London</h3>
+          <p>Dream executed. Reality loaded. Kept going anyway. Relocated independently and adapted to a faster, more demanding environment.</p>
+          <ul data-tags>
+            <li>London</li>
+            <li>Independence</li>
+          </ul>
+        </li>
+        <li>
+          <time>2013</time>
+          <h3>Hairdressing</h3>
+          <p>Creative with customer service skills and very sharp scissors. Worked directly with clients, translating vague requests into clear outcomes. Built communication skills, attention to detail and consistency under pressure.</p>
+          <ul data-tags>
+            <li>Client comms</li>
+            <li>Precision</li>
+            <li>Creative execution</li>
+          </ul>
+        </li>
+        <li>
+          <time>2014</time>
+          <h3>Nicole was born</h3>
+          <p>A cute little potato. Time became structured. Learned to prioritise and organise around constraints.</p>
+          <ul data-tags>
+            <li>Organisation</li>
+            <li>Time systems</li>
+          </ul>
+        </li>
+        <li>
+          <time>2015</time>
+          <h3>A lot of hobbies</h3>
+          <p>Surfing, painting, hiking, bouldering. Exploration phase. Built creative habits and a strong tolerance for trial and error.</p>
+          <ul data-tags>
+            <li>Pattern spotting</li>
+            <li>Creative practice</li>
+            <li>Endurance</li>
+          </ul>
+        </li>
+        <li>
+          <time>2017</time>
+          <h3>Virtual assistant</h3>
+          <p>Admin support, content uploads, simple page updates. First exposure to CMS platforms and digital workflows. Started understanding how content, structure and systems connect behind the interface.</p>
+          <ul data-tags>
+            <li>Content uploads</li>
+            <li>CMS</li>
+            <li>WordPress updates</li>
+            <li>Workflows</li>
+          </ul>
+        </li>
+        <li>
+          <time>2018</time>
+          <h3>Gabriel was born</h3>
+          <p>The most amazing little human. Complexity increased. Efficiency became necessary.</p>
+          <ul data-tags>
+            <li>Prioritisation</li>
+            <li>Logistics</li>
+          </ul>
+        </li>
+        <li>
+          <time>2018</time>
+          <h3>Operations manager</h3>
+          <p>Managed operations across websites, email activity and platform systems. Focused on improving workflows, reducing friction and maintaining reliable performance.</p>
+          <ul data-tags>
+            <li>Ops</li>
+            <li>Site updates</li>
+            <li>Email activity</li>
+            <li>Platform support</li>
+            <li>UX upkeep</li>
+          </ul>
+        </li>
+        <li>
+          <time>2020</time>
+          <h3>Started Vitek</h3>
+          <p>Designing and building websites with a focus on clarity, usability and performance. Implemented automation across onboarding, forms and communication to reduce manual work. Still going.</p>
+          <ul data-tags>
+            <li>WordPress</li>
+            <li>Landing pages</li>
+            <li>Responsive</li>
+            <li>UX</li>
+            <li>A11y</li>
+            <li>HTML/CSS</li>
+            <li>SEO basics</li>
+            <li>Performance</li>
+            <li>Analytics</li>
+            <li>Forms + tracking</li>
+            <li>CMS integrations</li>
+            <li>Hosting</li>
+            <li>DNS</li>
+            <li>Redirects</li>
+            <li>Domains</li>
+            <li>Troubleshooting</li>
+            <li>Adobe</li>
+            <li>Affinity</li>
+          </ul>
+        </li>
+        <li>
+          <time>2023</time>
+          <h3>Ads manager</h3>
+          <p>Worked across Meta ads with a focus on tracking accuracy and conversion flow. Identified and resolved gaps between ads, landing pages and data reliability.</p>
+          <ul data-tags>
+            <li>Meta ads</li>
+            <li>Tracking QA</li>
+            <li>Landing page review</li>
+            <li>Reporting</li>
+            <li>Performance alignment</li>
+          </ul>
+        </li>
+        <li>
+          <time>2025</time>
+          <h3>BSc Computing &amp; IT, 2:1</h3>
+          <p>Better late than never. Also: yes, I did the hard modules. Built a strong technical foundation in problem solving, systems thinking and digital architecture.</p>
+          <ul data-tags>
+            <li>Systems thinking</li>
+            <li>Problem solving</li>
+            <li>Technical depth</li>
+          </ul>
+        </li>
+        <li>
+          <time>2026</time>
+          <h3>MA Web Design + Content Planning, a First</h3>
+          <p>University of Greenwich. Hand-built sites, typesetting, UX research, a live rebellion and a healthy obsession with the cascade. Yep, I clearly enjoy deadlines.</p>
+          <ul data-tags>
+            <li>Design systems</li>
+            <li>Content strategy</li>
+            <li>UX decisions</li>
+            <li>End-to-end delivery</li>
+          </ul>
+        </li>
+        <li>
+          <time>Now</time>
+          <h3>Web + systems</h3>
+          <p>Designing and building digital systems across web, UX and automation. Focus on clarity, performance and reducing unnecessary complexity. <span>You are here.</span></p>
+          <ul data-tags>
+            <li>WordPress builds</li>
+            <li>Conversion UX</li>
+            <li>Optimisation</li>
+            <li>Tracking</li>
+            <li>Maintenance</li>
+          </ul>
+        </li>
+
+      </ol>
+
+      <!-- Snapshots from the road. Decorative, so alt is empty. -->
+      <div data-snapshots>
+        <img src="images/photos/snap-01.webp" alt="" width="400" height="400" loading="lazy">
+        <img src="images/photos/snap-02.webp" alt="" width="400" height="400" loading="lazy">
+        <img src="images/photos/snap-03.webp" alt="" width="400" height="400" loading="lazy">
+        <img src="images/photos/snap-04.webp" alt="" width="400" height="400" loading="lazy">
+        <img src="images/photos/snap-05.webp" alt="" width="400" height="400" loading="lazy">
+        <img src="images/photos/snap-06.webp" alt="" width="400" height="400" loading="lazy">
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ===========================================================
+         LEVEL 03 · INVENTORY: the skills you collect on the road.
+         =========================================================== -->
+    <section id="skills" aria-labelledby="skillsTitle">
+      <p>Level 03</p>
+      <h2 id="skillsTitle">Inventory</h2>
+      <p>Everything in the bag. Six on the road, one of them hiding.</p>
+      <ul>
+        <li data-item="design">Web design</li>
+        <li data-item="code">Front-end development (HTML, CSS, JS)</li>
+        <li data-item="ux">UX structure and content hierarchy</li>
+        <li data-item="flow">Landing pages and conversion flow</li>
+        <li data-item="data">Tracking and performance analysis</li>
+        <li data-item="a11y">Accessibility, built in from the start</li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <!-- ===========================================================
+         SIDE QUEST · THE ITEM SHOP: planners and downloads at /shop.
+         =========================================================== -->
+    <section id="shop" aria-labelledby="shopTitle">
+      <p>Side quest</p>
+      <h2 id="shopTitle">The item shop</h2>
+      <p>Everything on the shelves came out of real work. Small prices, and it's all yours to keep.</p>
+      <div>
+        <img src="shop/img/email-stall.png" alt="" width="600" height="300" loading="lazy">
+        <ul>
+          <li>
+            <h3>Planners</h3>
+            <p>Thirteen, And, Season: three undated thirteen-week planners for iPad. Start any Monday.</p>
+          </li>
+          <li>
+            <h3>Downloads</h3>
+            <p>The Cascade Cheat Sheet, the WCAG 2.2 Launch Checklist, the Three-Part Brief Kit, and a free Website Self-Audit.</p>
+          </li>
+          <li>
+            <h3>Packs</h3>
+            <p>The Freelancer pack and the Builder pack, grouped by who they help.</p>
+          </li>
+        </ul>
+        <a href="shop/">Enter the item shop</a>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- ===========================================================
+         LEVEL 04 · SAVE FILES: every version of this site, kept.
+         =========================================================== -->
+    <section id="archive" aria-labelledby="archiveTitle">
+      <p>Level 04</p>
+      <h2 id="archiveTitle">Save files</h2>
+      <p>The portfolio gets rebuilt. Nothing gets thrown away. Every version stays playable here.</p>
+      <ol>
+        <li>
+          <p>Slot 1</p>
+          <h3>Vi builds digital spaces <time>2025</time></h3>
+          <p>The hand-built single page: illustration archive, photo shower, dark mode, a timeline with minimal emotional damage. Kept whole at archive/2025.</p>
+          <a href="archive/2025/index.html">Load</a>
+        </li>
+        <li aria-current="true">
+          <p>Slot 2</p>
+          <h3>Vi builds digital spaces <time>2026</time></h3>
+          <p>The road. You are playing it.</p>
+          <a href="#game">Restart</a>
+        </li>
+        <li>
+          <p>Slot 3</p>
+          <h3>No data</h3>
+          <p>The next version goes here.</p>
+        </li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <!-- ===========================================================
+         LEVEL 05 · CONTACT: Vi speaks.
+         =========================================================== -->
+    <section id="contact" aria-labelledby="contactTitle">
+      <p>Level 05</p>
+      <h2 id="contactTitle">Send a message</h2>
+      <p>Available for front end, UX and interaction roles, and freelance projects.</p>
+
+      <div>
+        <figure><figcaption>Vi</figcaption></figure>
+        <p>Send me a three-part message. It keeps things clear and saves time.</p>
+
+        <!-- Posts to Web3Forms (no backend needed). Access keys are public by design.
+             access_key delivers to vi@vitek.digital.
+             data-copy-key is a second free key, created at web3forms.com with viowhite92@gmail.com:
+             JS posts the same message to it, so both inboxes get a copy. Leave it empty to send once.
+             If the service ever fails, JS opens the visitor's mail app with both addresses filled in. -->
+        <form action="https://api.web3forms.com/submit" method="POST" data-copy-key="">
+          <input type="hidden" name="access_key" value="99f14f37-21f7-4da0-9422-68f1190da874">
+          <input type="hidden" name="subject" value="New message from the road">
+          <input type="hidden" name="from_name" value="itsvi.com">
+          <input type="hidden" name="redirect" value="https://itsvi.com/thanks.html">
+          <!-- Honeypot: bots fill it, people never see it. -->
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <fieldset>
+            <legend>You</legend>
+            <p>
+              <label for="cName">Your name</label>
+              <input id="cName" name="name" type="text" required autocomplete="name">
+            </p>
+            <p>
+              <label for="cEmail">Your email</label>
+              <input id="cEmail" name="email" type="email" required autocomplete="email">
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>The three parts</legend>
+            <p>
+              <label for="cBuild">What you're building (link if it exists)</label>
+              <textarea id="cBuild" name="building" rows="2" required></textarea>
+            </p>
+            <p>
+              <label for="cDeadline">Your deadline (real, not aspirational)</label>
+              <input id="cDeadline" name="deadline" type="text" required>
+            </p>
+            <p>
+              <label for="cDone">What "done" means (in one sentence)</label>
+              <input id="cDone" name="done" type="text" required>
+            </p>
+          </fieldset>
+
+          <p>
+            <button type="submit">Send <span aria-hidden="true">&#9654;</span></button>
+            <span aria-live="polite" data-status></span>
+          </p>
+        </form>
+
+        <p>Or write directly: <a href="mailto:vi@vitek.digital?cc=viowhite92@gmail.com&amp;subject=New%20message%20from%20the%20road&amp;body=01%20What%20I%27m%20building%3A%20%0A02%20My%20deadline%3A%20%0A03%20%22Done%22%20means%3A%20">vi@vitek.digital</a></p>
+        <p>If you're not sure where to start, "here's what's broken" is a valid opener.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Viola Cherchi</p>
+    <p>Built with HTML, CSS and JavaScript. No engines, no frameworks.</p>
+    <a href="#game">Press start again</a>
+  </footer>
+
+  <!-- Reading switch. A real switch (checkbox, role=switch) that flips every typeface
+       to Atkinson Hyperlegible with wider spacing and no all-caps.
+       Works with CSS alone; readable.js only remembers the choice. -->
+  <aside id="readable" aria-label="Reading options">
+    <input type="checkbox" id="readableToggle" role="switch">
+    <label for="readableToggle">Easy read</label>
+  </aside>
+
+</body>
+</html>
